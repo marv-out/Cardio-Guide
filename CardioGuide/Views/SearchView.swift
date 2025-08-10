@@ -5,11 +5,10 @@ import Foundation
 import UIKit
 #endif
 
-
-
 struct SearchView: View {
     @State private var searchText = ""
     @State private var isSearching = false
+    @Environment(\.colorScheme) private var colorScheme
     
     // Sample data for all pathologies across categories
     private var allPathologies: [EKGPathology] {
@@ -76,83 +75,190 @@ struct SearchView: View {
         }
     }
     
+    // Farbe für Kategorie
+    private func categoryColor(for id: Int) -> Color {
+        let colors: [Color] = [.red, .orange, .pink, .purple, .blue, .green]
+        let index = (id - 1) % colors.count
+        return colors[index]
+    }
+    
     var body: some View {
         NavigationStack {
-            VStack {
+            VStack(spacing: 0) {
                 // Search bar
-                HStack {
-                    HStack {
-                        Image(systemName: "magnifyingglass")
-                            .foregroundColor(.gray)
-                        
-                        TextField("Nach EKG-Pathologien suchen", text: $searchText)
-                            .foregroundColor(.primary)
-                        
-                        if !searchText.isEmpty {
-                            Button(action: {
-                                searchText = ""
-                            }) {
-                                Image(systemName: "xmark.circle.fill")
-                                    .foregroundColor(.gray)
-                            }
-                        }
-                    }
-                    .padding(8)
-                    #if os(iOS)
-                    .background(Color(UIColor.systemGray6))
-                    #else
-                    .background(Color.gray.opacity(0.1))
-                    #endif
-                    .cornerRadius(10)
-                }
-                .padding(.horizontal)
+                #if os(iOS)
+                searchBar
+                    .padding(.horizontal)
+                    .padding(.top, 8)
+                    .padding(.bottom, 8)
+                    .background(colorScheme == .dark ? Color(UIColor.systemBackground) : Color.white)
+                #else
+                searchBar
+                    .padding(.horizontal)
+                    .padding(.vertical, 8)
+                #endif
                 
                 if searchResults.isEmpty {
-                    // No results view
-                    VStack(spacing: 20) {
-                        Image(systemName: "magnifyingglass")
-                            .font(.system(size: 60))
-                            .foregroundColor(.gray)
-                        
-                        Text("Keine Ergebnisse gefunden")
-                            .font(.headline)
-                        
-                        Text("Versuche es mit einem anderen Suchbegriff")
-                            .font(.subheadline)
-                            .foregroundColor(.gray)
-                            .multilineTextAlignment(.center)
-                    }
-                    .padding()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    emptyResultsView
                 } else {
-                    // Results list
-                    List {
-                        ForEach(groupedResults.keys.sorted(), id: \.self) { categoryId in
-                            Section(header: Text(categoryName(for: categoryId))) {
-                                ForEach(groupedResults[categoryId] ?? []) { pathology in
-                                    NavigationLink(destination: PathologyDetailView(pathology: pathology)) {
-                                        VStack(alignment: .leading, spacing: 4) {
-                                            Text(pathology.name)
-                                                .font(.headline)
-                                            
-                                            Text(pathology.description)
-                                                .font(.subheadline)
-                                                .foregroundColor(.secondary)
-                                        }
-                                        .padding(.vertical, 4)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    #if os(iOS)
-                    .listStyle(InsetGroupedListStyle())
-                    #else
-                    .listStyle(SidebarListStyle())
-                    #endif
+                    resultsList
                 }
             }
             .navigationTitle("EKG Suche")
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.large)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Menu {
+                        Button(action: {}) {
+                            Label("Alle anzeigen", systemImage: "list.bullet")
+                        }
+                        Button(action: {}) {
+                            Label("Nach Kategorie filtern", systemImage: "folder")
+                        }
+                        Button(action: {}) {
+                            Label("Nach Alphabet sortieren", systemImage: "arrow.up.arrow.down")
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis.circle")
+                            .symbolRenderingMode(.hierarchical)
+                    }
+                    .accessibilityLabel("Filteroptionen")
+                }
+            }
+            #endif
+            .background(colorScheme == .dark ? Color(UIColor.systemBackground) : Color(UIColor.systemGroupedBackground))
         }
+    }
+    
+    // MARK: - Subviews
+    
+    private var searchBar: some View {
+        HStack {
+            HStack {
+                Image(systemName: "magnifyingglass")
+                    .font(.system(size: 17, weight: .medium))
+                    .foregroundColor(.secondary)
+                    .padding(.leading, 4)
+                
+                TextField("Nach EKG-Pathologien suchen", text: $searchText)
+                    .foregroundColor(.primary)
+                    .autocapitalization(.none)
+                    .disableAutocorrection(true)
+                    .accessibilityLabel("Suchfeld für EKG-Pathologien")
+                
+                if !searchText.isEmpty {
+                    Button(action: {
+                        searchText = ""
+                        #if os(iOS)
+                        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                        #endif
+                    }) {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundColor(.secondary)
+                            .padding(.trailing, 4)
+                    }
+                    .transition(.opacity)
+                    .animation(.default, value: searchText)
+                    .accessibilityLabel("Suchtext löschen")
+                }
+            }
+            .padding(10)
+            #if os(iOS)
+            .background(Color(UIColor.secondarySystemBackground))
+            #else
+            .background(Color.gray.opacity(0.1))
+            #endif
+            .cornerRadius(10)
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(Color.gray.opacity(0.2), lineWidth: 1)
+            )
+        }
+    }
+    
+    private var emptyResultsView: some View {
+        VStack(spacing: 24) {
+            Spacer()
+            
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: 70, weight: .light))
+                .foregroundColor(.secondary)
+                .symbolRenderingMode(.hierarchical)
+            
+            VStack(spacing: 8) {
+                Text("Keine Ergebnisse gefunden")
+                    .font(.title3)
+                    .fontWeight(.semibold)
+                
+                Text("Versuche es mit einem anderen Suchbegriff")
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 32)
+            }
+            
+            Spacer()
+        }
+        .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(colorScheme == .dark ? Color(UIColor.systemBackground) : Color(UIColor.systemGroupedBackground))
+    }
+    
+    private var resultsList: some View {
+        List {
+            ForEach(groupedResults.keys.sorted(), id: \.self) { categoryId in
+                Section {
+                    ForEach(groupedResults[categoryId] ?? []) { pathology in
+                        NavigationLink(destination: PathologyDetailView(pathology: pathology)) {
+                            HStack(spacing: 16) {
+                                // Kategorie-Indikator
+                                Circle()
+                                    .fill(categoryColor(for: categoryId).opacity(0.2))
+                                    .frame(width: 12, height: 12)
+                                    .overlay(
+                                        Circle()
+                                            .stroke(categoryColor(for: categoryId), lineWidth: 1)
+                                    )
+                                
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(pathology.name)
+                                        .font(.headline)
+                                        .fontWeight(.medium)
+                                    
+                                    Text(pathology.description)
+                                        .font(.subheadline)
+                                        .foregroundColor(.secondary)
+                                        .lineLimit(2)
+                                }
+                                .padding(.vertical, 4)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .accessibilityHint("Zeigt Details zu \(pathology.name) an")
+                    }
+                } header: {
+                    HStack {
+                        Text(categoryName(for: categoryId))
+                            .font(.headline)
+                            .foregroundColor(categoryColor(for: categoryId))
+                        Spacer()
+                        Text("\(groupedResults[categoryId]?.count ?? 0)")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 2)
+                            .background(Color.secondary.opacity(0.1))
+                            .cornerRadius(8)
+                    }
+                }
+            }
+        }
+        #if os(iOS)
+        .listStyle(InsetGroupedListStyle())
+        #else
+        .listStyle(SidebarListStyle())
+        #endif
+        .animation(.default, value: searchText)
     }
 }
