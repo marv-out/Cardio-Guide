@@ -5,57 +5,7 @@ import Foundation
 import UIKit
 #endif
 
-// TEMPORARY: Define EKGPathology model directly in this file until import issues are resolved
-struct EKGPathology: Identifiable {
-    var id: Int
-    var name: String
-    var description: String
-    var categoryId: Int
-    var imageNames: [String]
-}
 
-// TEMPORARY: Define PathologyDetailView directly until import issues are resolved
-struct PathologyDetailView: View {
-    var pathology: EKGPathology
-    
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                Text(pathology.name)
-                    .font(.largeTitle)
-                    .fontWeight(.bold)
-                    .padding(.horizontal)
-                
-                // Placeholder for EKG image
-                Rectangle()
-                    .fill(Color.gray.opacity(0.2))
-                    .frame(height: 200)
-                    .overlay(
-                        Text("EKG Bild")
-                            .foregroundColor(.gray)
-                    )
-                    .padding(.horizontal)
-                
-                // Description section
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("Beschreibung")
-                        .font(.headline)
-                    
-                    Text(pathology.description)
-                        .font(.body)
-                }
-                .padding(.horizontal)
-                
-                Spacer()
-            }
-            .padding(.vertical)
-            .navigationTitle(pathology.name)
-            #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
-            #endif
-        }
-    }
-}
 
 struct SearchView: View {
     @State private var searchText = ""
