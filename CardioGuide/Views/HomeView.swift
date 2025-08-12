@@ -1,7 +1,5 @@
 import SwiftUI
 import SwiftData
-
-// Import shared models
 import Foundation
 
 struct HomeView: View {
@@ -9,8 +7,8 @@ struct HomeView: View {
     var items: [Item]
     @Environment(\.colorScheme) private var colorScheme
     
-    // Use sample categories from SampleData
-    let categories = SampleData.categories
+    // Lade Kategorien aus dem DataManager
+    @State private var categories: [EKGCategory] = []
     
     // Grid layout configuration
     private var gridLayout: [GridItem] {
@@ -41,31 +39,35 @@ struct HomeView: View {
                         ForEach(categories) { category in
                             NavigationLink(destination: PathologyListView(category: category)) {
                                 CategoryCardView(category: category)
+                                    .buttonStyle(PlainButtonStyle())
                             }
-                            .buttonStyle(PlainButtonStyle())
                         }
                     }
-                    .padding()
+                    .padding(.horizontal)
                 }
+                .padding(.bottom)
             }
-            .background(
-                colorScheme == .dark ? 
-                    Color(UIColor.systemBackground) : 
-                    Color(UIColor.systemGroupedBackground)
-            )
-            .navigationTitle("CardioGuide")
-            #if os(iOS)
-            .navigationBarTitleDisplayMode(.large)
+            .background(colorScheme == .dark ? Color(UIColor.systemBackground) : Color(UIColor.systemGroupedBackground))
+            .navigationTitle("Home")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button(action: {}) {
-                        Image(systemName: "heart.text.square")
-                            .symbolRenderingMode(.hierarchical)
+                    Button(action: {
+                        // Favoriten-Aktion hier
+                    }) {
+                        Label("Favoriten", systemImage: "star")
                     }
-                    .accessibilityLabel("Favoriten")
                 }
             }
-            #endif
+            .onAppear {
+                // Lade Kategorien aus dem DataManager
+                loadCategories()
+            }
         }
+    }
+    
+    private func loadCategories() {
+        // Verwende den DataManager, um Kategorien zu laden
+        categories = EKGDataManager.shared.loadCategories()
     }
 }

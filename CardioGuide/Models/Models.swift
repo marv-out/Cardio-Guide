@@ -4,7 +4,7 @@ import SwiftUI
 // MARK: - Models
 
 // EKG Category Model
-public struct EKGCategory: Identifiable {
+public struct EKGCategory: Identifiable, Codable, Hashable {
     public var id: Int
     public var name: String
     public var description: String
@@ -19,19 +19,33 @@ public struct EKGCategory: Identifiable {
 }
 
 // EKG Pathology Model
-public struct EKGPathology: Identifiable {
+public struct EKGPathology: Identifiable, Codable, Hashable {
     public var id: Int
     public var name: String
     public var description: String
     public var categoryId: Int
     public var imageNames: [String]
     
-    public init(id: Int, name: String, description: String, categoryId: Int, imageNames: [String]) {
+    // Detaillierte Informationen
+    public var definition: String?
+    public var causes: [String]?
+    public var ecgCharacteristics: [String]?
+    public var treatment: String?
+    public var references: [String]?
+    
+    public init(id: Int, name: String, description: String, categoryId: Int, imageNames: [String],
+                definition: String? = nil, causes: [String]? = nil, ecgCharacteristics: [String]? = nil,
+                treatment: String? = nil, references: [String]? = nil) {
         self.id = id
         self.name = name
         self.description = description
         self.categoryId = categoryId
         self.imageNames = imageNames
+        self.definition = definition
+        self.causes = causes
+        self.ecgCharacteristics = ecgCharacteristics
+        self.treatment = treatment
+        self.references = references
     }
 }
 

@@ -1,0 +1,176 @@
+[
+  {
+    "id": 101,
+    "name": "Sinustachykardie",
+    "description": "Erhöhte Herzfrequenz über 100/min",
+    "categoryId": 1,
+    "imageNames": ["sinustachykardie_1", "sinustachykardie_2"],
+    "definition": "Eine Sinustachykardie ist eine Herzrhythmusstörung, bei der der Sinusknoten Impulse mit einer Frequenz von mehr als 100 Schlägen pro Minute erzeugt. Die P-Wellen sind normal geformt und jeder P-Welle folgt ein QRS-Komplex.",
+    "causes": [
+      "Fieber",
+      "Anämie",
+      "Hyperthyreose",
+      "Herzinsuffizienz",
+      "Hypovolämie",
+      "Stress oder Angst",
+      "Schmerzen",
+      "Medikamente (z.B. Sympathomimetika)"
+    ],
+    "ecgCharacteristics": [
+      "Normale P-Wellen",
+      "Normale PQ-Zeit",
+      "Normale QRS-Komplexe",
+      "Herzfrequenz >100/min",
+      "Regelmäßiger Rhythmus"
+    ],
+    "treatment": "Die Behandlung richtet sich nach der Grunderkrankung. Bei symptomatischen Patienten können Betablocker zur Frequenzkontrolle eingesetzt werden. Wichtig ist die Identifikation und Behandlung der auslösenden Ursache.",
+    "references": [
+      "Braunwald E, et al. Heart Disease: A Textbook of Cardiovascular Medicine. 11th ed. Philadelphia, PA: Elsevier; 2018.",
+      "Goldberger AL, et al. Clinical Electrocardiography: A Simplified Approach. 9th ed. Philadelphia, PA: Elsevier; 2017."
+    ]
+  },
+  {
+    "id": 102,
+    "name": "Sinusbradykardie",
+    "description": "Verlangsamte Herzfrequenz unter 60/min",
+    "categoryId": 1,
+    "imageNames": ["sinusbradykardie_1"],
+    "definition": "Eine Sinusbradykardie ist eine Herzrhythmusstörung, bei der der Sinusknoten Impulse mit einer Frequenz von weniger als 60 Schlägen pro Minute erzeugt. Die P-Wellen sind normal geformt und jeder P-Welle folgt ein QRS-Komplex.",
+    "causes": [
+      "Erhöhter Vagotonus",
+      "Sportlerherz",
+      "Hypothyreose",
+      "Erhöhter intrakranieller Druck",
+      "Medikamente (z.B. Betablocker, Digitalis)",
+      "Schlaf",
+      "Hypothermie"
+    ],
+    "ecgCharacteristics": [
+      "Normale P-Wellen",
+      "Normale PQ-Zeit",
+      "Normale QRS-Komplexe",
+      "Herzfrequenz <60/min",
+      "Regelmäßiger Rhythmus"
+    ],
+    "treatment": "Bei asymptomatischen Patienten ist keine Behandlung erforderlich. Bei symptomatischen Patienten kann Atropin oder ein temporärer Schrittmacher eingesetzt werden. Bei chronischer symptomatischer Bradykardie kann ein permanenter Schrittmacher indiziert sein.",
+    "references": [
+      "Kusumoto FM, et al. 2018 ACC/AHA/HRS Guideline on the Evaluation and Management of Patients With Bradycardia and Cardiac Conduction Delay. Circulation. 2019;140:e382-e482.",
+      "Goldberger AL, et al. Clinical Electrocardiography: A Simplified Approach. 9th ed. Philadelphia, PA: Elsevier; 2017."
+    ]
+  },
+  {
+    "id": 103,
+    "name": "Vorhofflimmern",
+    "description": "Unregelmäßige atriale Aktivität",
+    "categoryId": 1,
+    "imageNames": ["vorhofflimmern_1", "vorhofflimmern_2", "vorhofflimmern_3"],
+    "definition": "Vorhofflimmern ist eine supraventrikuläre Tachyarrhythmie, die durch unkoordinierte atriale Aktivierung und dadurch ineffektive atriale Kontraktionen charakterisiert ist. Im EKG zeigen sich keine erkennbaren P-Wellen, sondern feine oder grobe Oszillationen der Grundlinie (f-Wellen) mit unregelmäßigen RR-Intervallen.",
+    "causes": [
+      "Arterielle Hypertonie",
+      "Herzinsuffizienz",
+      "Koronare Herzkrankheit",
+      "Klappenvitien",
+      "Kardiomyopathien",
+      "Hyperthyreose",
+      "Alkoholkonsum",
+      "Lungenembolie",
+      "Postoperativ nach Herzchirurgie"
+    ],
+    "ecgCharacteristics": [
+      "Keine erkennbaren P-Wellen",
+      "Unregelmäßige Grundlinie mit feinen oder groben Oszillationen (f-Wellen)",
+      "Absolut unregelmäßige RR-Intervalle",
+      "Normale QRS-Komplexe (sofern keine Leitungsstörung vorliegt)",
+      "Variable Herzfrequenz, oft tachykard"
+    ],
+    "treatment": "Die Behandlung umfasst Rhythmus- oder Frequenzkontrolle, Antikoagulation zur Schlaganfallprävention und Behandlung der Grunderkrankung. Zur Rhythmuskontrolle können Antiarrhythmika, elektrische Kardioversion oder Katheterablation eingesetzt werden. Zur Frequenzkontrolle werden Betablocker, Kalziumkanalblocker oder Digitalis verwendet.",
+    "references": [
+      "January CT, et al. 2019 AHA/ACC/HRS Focused Update of the 2014 AHA/ACC/HRS Guideline for the Management of Patients With Atrial Fibrillation. Circulation. 2019;140:e125-e151.",
+      "Hindricks G, et al. 2020 ESC Guidelines for the diagnosis and management of atrial fibrillation. Eur Heart J. 2021;42:373-498."
+    ]
+  },
+  {
+    "id": 301,
+    "name": "ST-Hebungsinfarkt",
+    "description": "Akuter Myokardinfarkt mit ST-Strecken-Hebung",
+    "categoryId": 3,
+    "imageNames": ["stemi_anterior", "stemi_inferior", "stemi_lateral"],
+    "definition": "Ein ST-Hebungsinfarkt (STEMI) ist ein akuter Myokardinfarkt, der durch einen kompletten Verschluss einer Koronararterie verursacht wird und im EKG durch eine ST-Strecken-Hebung in den betroffenen Ableitungen charakterisiert ist.",
+    "causes": [
+      "Ruptur einer atherosklerotischen Plaque mit nachfolgendem Thrombus",
+      "Koronarspasmus",
+      "Koronarembolie",
+      "Koronardissektion",
+      "Kokainkonsum"
+    ],
+    "ecgCharacteristics": [
+      "ST-Strecken-Hebung in mindestens zwei zusammenhängenden Ableitungen (≥0,1 mV in allen Ableitungen außer V2-V3; in V2-V3: ≥0,2 mV bei Männern ≥40 Jahre, ≥0,25 mV bei Männern <40 Jahre, ≥0,15 mV bei Frauen)",
+      "Spiegelbildliche ST-Senkungen in gegenüberliegenden Ableitungen",
+      "Q-Zacken können sich entwickeln",
+      "T-Wellen-Inversion in den betroffenen Ableitungen"
+    ],
+    "treatment": "Sofortige Reperfusionstherapie durch primäre perkutane Koronarintervention (PCI) oder Fibrinolyse, wenn PCI nicht zeitnah verfügbar ist. Begleitende medikamentöse Therapie umfasst Thrombozytenaggregationshemmer, Antikoagulanzien, Betablocker, ACE-Hemmer/AT1-Blocker und Statine.",
+    "references": [
+      "Ibanez B, et al. 2017 ESC Guidelines for the management of acute myocardial infarction in patients presenting with ST-segment elevation. Eur Heart J. 2018;39:119-177.",
+      "O'Gara PT, et al. 2013 ACCF/AHA Guideline for the Management of ST-Elevation Myocardial Infarction. Circulation. 2013;127:e362-e425."
+    ]
+  },
+  {
+    "id": 401,
+    "name": "Linksventrikuläre Hypertrophie",
+    "description": "Verdickung des linken Ventrikels",
+    "categoryId": 4,
+    "imageNames": ["lvh_1", "lvh_2"],
+    "definition": "Die linksventrikuläre Hypertrophie (LVH) ist eine Verdickung der Wand des linken Ventrikels, meist als Folge einer chronischen Druckbelastung. Im EKG zeigen sich charakteristische Veränderungen der QRS-Amplitude und der ST-T-Strecke.",
+    "causes": [
+      "Arterielle Hypertonie",
+      "Aortenklappenstenose",
+      "Aortenklappeninsuffizienz",
+      "Hypertrophe Kardiomyopathie",
+      "Sportlerherz",
+      "Aortenisthmusstenose"
+    ],
+    "ecgCharacteristics": [
+      "Erhöhte QRS-Amplitude (Sokolow-Lyon-Index: SV1 + RV5/V6 >35 mm)",
+      "Cornell-Kriterien: RaVL + SV3 >28 mm (Männer) oder >20 mm (Frauen)",
+      "Linksachsenabweichung",
+      "Verlängerte QRS-Dauer",
+      "ST-Senkung und T-Wellen-Inversion in den linkspräkordialen Ableitungen (V5, V6) und I, aVL ('strain pattern')"
+    ],
+    "treatment": "Behandlung der Grunderkrankung, insbesondere optimale Blutdruckeinstellung bei arterieller Hypertonie. Bei Aortenklappenstenose kann ein Klappenersatz erforderlich sein.",
+    "references": [
+      "Hancock EW, et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: part V: electrocardiogram changes associated with cardiac chamber hypertrophy. Circulation. 2009;119:e251-e261.",
+      "Williams B, et al. 2018 ESC/ESH Guidelines for the management of arterial hypertension. Eur Heart J. 2018;39:3021-3104."
+    ]
+  },
+  {
+    "id": 501,
+    "name": "Hyperkaliämie",
+    "description": "Erhöhter Kaliumspiegel im Blut",
+    "categoryId": 5,
+    "imageNames": ["hyperkalemia_1", "hyperkalemia_2"],
+    "definition": "Hyperkaliämie ist definiert als eine Serumkaliumkonzentration >5,0 mmol/l. Schwere Hyperkaliämie (>6,5 mmol/l) kann zu lebensbedrohlichen Herzrhythmusstörungen führen.",
+    "causes": [
+      "Niereninsuffizienz",
+      "Medikamente (ACE-Hemmer, AT1-Blocker, Kalium-sparende Diuretika, NSAR)",
+      "Addison-Krankheit",
+      "Rhabdomyolyse",
+      "Tumorlyse-Syndrom",
+      "Massive Transfusion",
+      "Pseudohyperkaliämie (Hämolyse bei der Blutentnahme)"
+    ],
+    "ecgCharacteristics": [
+      "Hohe, spitze T-Wellen ('tented T waves')",
+      "Verkürzte QT-Zeit",
+      "Abgeflachte oder fehlende P-Wellen",
+      "Verbreiterung des QRS-Komplexes",
+      "Bei schwerer Hyperkaliämie: Sinuswellen-Muster",
+      "Asystolie oder Kammerflimmern bei sehr schwerer Hyperkaliämie"
+    ],
+    "treatment": "Die Behandlung richtet sich nach dem Schweregrad und den klinischen Symptomen. Akutmaßnahmen umfassen intravenöses Kalzium (Membranstabilisierung), Insulin mit Glukose (Kaliumshift in die Zellen), Natriumbikarbonat bei metabolischer Azidose, Betamimetika (Kaliumshift) und Kaliumelimination durch Schleifendiuretika, Kationenaustauscher oder Dialyse.",
+    "references": [
+      "Kovesdy CP, et al. Management of Hyperkalemia: An Update for the Internist. Am J Med. 2015;128:1281-1287.",
+      "Durfey N, et al. Severe Hyperkalemia: Can the Electrocardiogram Risk Stratify for Short-term Adverse Events? West J Emerg Med. 2017;18:963-971."
+    ]
+  }
+]

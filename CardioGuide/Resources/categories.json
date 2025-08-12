@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Rhythmusstörungen",
+    "description": "Verschiedene Arten von Herzrhythmusstörungen",
+    "imageNames": ["rhythm_category"]
+  },
+  {
+    "id": 2,
+    "name": "Schenkelblöcke",
+    "description": "Störungen der Erregungsleitung in den Ventrikeln",
+    "imageNames": ["block_category"]
+  },
+  {
+    "id": 3,
+    "name": "Ischämie",
+    "description": "Zeichen der Minderdurchblutung des Herzmuskels",
+    "imageNames": ["ischemia_category"]
+  },
+  {
+    "id": 4,
+    "name": "Hypertrophie",
+    "description": "Verdickung des Herzmuskels",
+    "imageNames": ["hypertrophy_category"]
+  },
+  {
+    "id": 5,
+    "name": "Elektrolytstörungen",
+    "description": "EKG-Veränderungen bei Elektrolytverschiebungen",
+    "imageNames": ["electrolyte_category"]
+  },
+  {
+    "id": 6,
+    "name": "Medikamenteneffekte",
+    "description": "EKG-Veränderungen durch Medikamente",
+    "imageNames": ["medication_category"]
+  }
+]
