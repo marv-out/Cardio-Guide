@@ -32,27 +32,72 @@ struct PathologyDetailView: View {
                             .font(.body)
                     }
                     
-                    // Content Sections
+                    // EKG-Merkmale (immer sichtbar)
+                    if let characteristics = pathology.ecgCharacteristics, !characteristics.isEmpty {
+                        SectionView(title: "EKG-Merkmale", content: characteristics.joined(separator: "\n• "))
+                    }
+                    
+                    // Ausklappbare Sektionen
                     Group {
-                        if let characteristics = pathology.ecgCharacteristics, !characteristics.isEmpty {
-                            SectionView(title: "EKG-Merkmale", content: characteristics.joined(separator: "\n• "))
-                        }
-                        
                         if let definition = pathology.definition {
-                            SectionView(title: "Definition", content: definition)
+                            DisclosureGroup("Definition") {
+                                Text(definition)
+                                    .font(.body)
+                                    .padding(.top, 8)
+                            }
+                            .padding(.vertical, 4)
                         }
                         
                         if let causes = pathology.causes, !causes.isEmpty {
-                            SectionView(title: "Ursachen", content: causes.joined(separator: "\n• "))
+                            DisclosureGroup("Ursachen") {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    ForEach(causes, id: \.self) { cause in
+                                        HStack(alignment: .top) {
+                                            Text("•")
+                                                .font(.body)
+                                            Text(cause)
+                                                .font(.body)
+                                        }
+                                    }
+                                }
+                                .padding(.top, 8)
+                            }
+                            .padding(.vertical, 4)
                         }
                         
-                        
                         if let treatment = pathology.treatment {
-                            SectionView(title: "Behandlung", content: treatment)
+                            DisclosureGroup("Behandlung") {
+                                Text(treatment)
+                                    .font(.body)
+                                    .padding(.top, 8)
+                            }
+                            .padding(.vertical, 4)
                         }
                         
                         if let references = pathology.references, !references.isEmpty {
-                            ReferencesSectionView(title: "Referenzen", references: references)
+                            DisclosureGroup("Referenzen") {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    ForEach(references, id: \.self) { reference in
+                                        if reference.contains("http") {
+                                            if let url = extractURL(from: reference) {
+                                                Link(reference, destination: url)
+                                                    .font(.caption)
+                                                    .foregroundColor(.blue)
+                                            } else {
+                                                Text(reference)
+                                                    .font(.caption)
+                                                    .foregroundColor(.secondary)
+                                            }
+                                        } else {
+                                            Text(reference)
+                                                .font(.caption)
+                                                .foregroundColor(.secondary)
+                                        }
+                                    }
+                                }
+                                .padding(.top, 8)
+                            }
+                            .padding(.vertical, 4)
                         }
                     }
                     
@@ -248,6 +293,29 @@ struct PathologyDetailView: View {
         case .completed: return .green
         case .mastered: return .purple
         }
+    }
+    
+    private func extractURL(from text: String) -> URL? {
+        // Look for URLs in the text
+        let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue)
+        let matches = detector?.matches(in: text, options: [], range: NSRange(location: 0, length: text.utf16.count))
+        
+        if let match = matches?.first, let url = match.url {
+            return url
+        }
+        
+        // Try to construct URL from common patterns
+        if text.contains("doi:") {
+            let doiPattern = "doi:([0-9a-zA-Z./\\-_]+)"
+            if let regex = try? NSRegularExpression(pattern: doiPattern),
+               let match = regex.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)),
+               let doiRange = Range(match.range(at: 1), in: text) {
+                let doi = String(text[doiRange])
+                return URL(string: "https://doi.org/\(doi)")
+            }
+        }
+        
+        return nil
     }
 }
 
