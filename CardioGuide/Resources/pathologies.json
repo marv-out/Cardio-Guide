@@ -269,5 +269,152 @@
       "Surawicz B, Childers R, Deal BJ, et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram. Part III: intraventricular conduction disturbances. Circulation 2009;119:e235-e240.",
       "Fokus-EKG.de: Rechtsschenkelblock. https://www.fokus-ekg.de/inhalt-von-a-z/leitungssst%C3%B6rungen/rechtsschenkelblock/ (Zugriff: 2025)"
     ]
+  },
+  {
+    "id": 203,
+    "name": "Linksanteriorer Faszikelblock",
+    "description": "Blockierung des linksanterioren Faszikels des linken Tawara-Schenkels",
+    "categoryId": 2,
+    "imageNames": ["lahb_1"],
+    "imageDescriptions": [
+        "LAH: 59-jähriger Patient mit linksanteriorem faszikulären Block. Linksabweichung der Herzachse. Persistenz der R-Zacken bis V6 mit Verschiebung des R/S-Umschlages weit nach links. Als Grundrhythmus liegt eine atriale Tachykardie mit 2:1 atrioventrikulärer Überleitung vor. Die Vorhofaktionen sind am besten in V1 zu sehen.",
+        "Linksanteriorer Faszikelblock oder Hemiblock. "
+    ],
+    "definition": "Der linksanteriore Faszikelblock (LAH) ist eine Leitungsstörung im linksanterioren Faszikel des linken Tawara-Schenkels. Der linksanteriore Schenkel versorgt vorn links oben gelegene Septumanteile und anterolaterale Anteile der freien Vorderwand. Die LV-Vorderwand wird damit spät erregt, der Hauptvektor geht zunächst nach links oben. Zu Repolarisationsstörungen und Verbreiterungen des QRS-Komplexes kommt es nicht.",
+    "causes": [
+      "Arterielle Hypertonie mit linksventrikulärer Belastung",
+      "Koronare Herzerkrankung",
+      "Aortenklappenstenose",
+      "Kardiomyopathien",
+      "Myokarditis",
+      "Degenerative Veränderungen des Reizleitungssystems",
+      "Idiopathisch (häufig ohne pathologische Bedeutung)"
+    ],
+    "ecgCharacteristics": [
+      "Linksachsenabweichung (-45° bis -90°)",
+      "qR-Muster in Ableitung aVL",
+      "R-Peak-Zeit >45 ms in aVL (Zeit vom QRS-Beginn bis zum R-Maximum)",
+      "QRS-Gesamtdauer <120 ms",
+      "Langsamer R-Zuwachs in den Brustwandableitungen",
+      "R/S-Umschlag nach links verschoben oder nicht erreicht",
+      "Persistenz der R-Zacken bis V6"
+    ],
+    "treatment": "Der linksanteriore Faszikelblock besitzt allein keine pathologische Bedeutung und erfordert keine spezifische Behandlung. Er findet sich jedoch gehäuft bei Erkrankungen mit linksventrikulärer Belastung. Die Therapie richtet sich nach der zugrundeliegenden Herzerkrankung. Regelmäßige kardiologische Kontrollen sind bei strukturellen Herzerkrankungen empfohlen.",
+    "references": [
+      "Rosenbaum MB, Elizari MV, Lazzari JO. The hemiblocks: new concepts of intraventricular conduction based on human anatomical, physiological and clinical studies. Tampa: Tampa Tracings; 1970.",
+      "Surawicz B, et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: part III: intraventricular conduction disturbances. Circulation. 2009;119:e235-e240.",
+      "Fokus-EKG: Faszikuläre Blockierungen. https://www.fokus-ekg.de/inhalt-von-a-z/leitungssst%C3%B6rungen/faszikul%C3%A4re-blockierungen/"
+    ]
+  },
+  {
+    "id": 204,
+    "name": "Linksposteriorer Faszikelblock",
+    "description": "Seltene Blockierung des linksposterioren Faszikels des linken Tawara-Schenkels",
+    "categoryId": 2,
+    "imageNames": ["lph_1"],
+    "imageDescriptions": [
+        "72-jähriger Patient mit einem linksposterioren Faszikelblock, einem kompletten Rechtsschenkelblock  und einem verlängerten PQ-Intervall (so genannter inkompletter trifaszikulärer Block).",
+        "Linksposteriorer Faszikelblock oder Hemiblock."
+    ],
+    "definition": "Der linksposteriore Faszikelblock (LPH) ist eine seltene Leitungsstörung im linksposterioren Faszikel des linken Tawara-Schenkels. Der linksposteriore Schenkel versorgt die dorsobasalen Teile des Septums und der Hinter- und Unterwand des LV (Bereich des posterioren Papillarmuskels). Die Erregung wendet sich zunächst den vom linksanterioren Schenkel versorgten Myokardanteilen zu (Hauptvektor nach rechts unten), erst spät werden die vom Block betroffenen Bereiche erregt.",
+    "causes": [
+      "Inferiorer Myokardinfarkt (häufigste Ursache)",
+      "Degenerative Myokardveränderungen bei chronischer Herzerkrankung",
+      "Koronare Herzerkrankung mit Beteiligung der RCA oder LCX",
+      "Kardiomyopathien",
+      "Myokarditis",
+      "Selten idiopathisch"
+    ],
+    "ecgCharacteristics": [
+      "Rechtsachsenabweichung (+80° bis +120°)",
+      "rS-Muster in Ableitung I und aVL",
+      "qR-Muster in Ableitung III und aVF",
+      "Nach rechts-präkordial verschobener R/S-Umschlag",
+      "Relativ hohe R-Zacken rechtspräkordial (V1-V3)",
+      "QRS-Gesamtdauer <120 ms",
+      "Ausrichtung der R-Zacken in II, III, aVF nach rechts unten"
+    ],
+    "treatment": "Der linksposteriore Faszikelblock ist selten und meist Ausdruck einer zugrundeliegenden kardialen Erkrankung. Die Prognose wird durch die Grunderkrankung bestimmt. Eine spezifische Therapie des Faszikelblocks ist nicht erforderlich. Die Behandlung richtet sich nach der ursächlichen Herzerkrankung, insbesondere bei inferioremMyokardinfarkt oder chronischer KHK.",
+    "references": [
+      "Rosenbaum MB, Elizari MV, Lazzari JO. The hemiblocks: new concepts of intraventricular conduction based on human anatomical, physiological and clinical studies. Tampa: Tampa Tracings; 1970.",
+      "Surawicz B, et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: part III: intraventricular conduction disturbances. Circulation. 2009;119:e235-e240.",
+      "Fokus-EKG: Faszikuläre Blockierungen. https://www.fokus-ekg.de/inhalt-von-a-z/leitungssst%C3%B6rungen/faszikul%C3%A4re-blockierungen/"
+    ]
+  },
+  {
+    "id": 205,
+    "name": "Bifaszikulärer Block",
+    "description": "Kombination aus Rechtsschenkelblock und faszikulärer Blockierung oder AV-Block I°",
+    "categoryId": 2,
+    "imageNames": ["bifb_1", "bifb_2", "bifb_3"],
+    "imageDescriptions": [
+        "Bifaszikuläre Blockformen mit Beteiligung des rechten Tawara-Schenkels und des His-Bündels bzw. der einzelnen Faszikel.",
+        "Bifaszikuläre Blockformen mit Beteiligung des rechten Tawara-Schenkels und des His-Bündels bzw. der einzelnen Faszikel.",
+        "Bifaszikuläre Blockformen mit Beteiligung des rechten Tawara-Schenkels und des His-Bündels bzw. der einzelnen Faszikel."
+    ],
+    "definition": "Von einem bifaszikulären Block wird gesprochen, wenn zusätzlich zu einem Rechtsschenkelblock eine Leitungsstörung im His-Bündel (mit AV-Block I. Grades) oder ein linksanteriorer bzw. ein linksposteriorer Faszikelblock vorliegen. Es handelt sich um eine Kombination von Leitungsstörungen in zwei der drei Hauptleitungsbahnen des intraventrikulären Erregungsleitungssystems.",
+    "causes": [
+      "Fortgeschrittenes Alter",
+      "Strukturelle Herzerkrankungen",
+      "Koronare Herzerkrankung",
+      "Kardiomyopathien",
+      "Degenerative Erkrankungen des Reizleitungssystems",
+      "Myokarditis",
+      "Fibrosis des Leitungssystems",
+      "Ischämische Herzerkrankung"
+    ],
+    "ecgCharacteristics": [
+      "Rechtsschenkelblock (QRS ≥120 ms, rSR' in V1/V2)",
+      "Plus linksanteriorer Faszikelblock (Linksachsenabweichung -45° bis -90°, qR in aVL)",
+      "Oder linksposteriorer Faszikelblock (Rechtsachsenabweichung +80° bis +120°, qR in III/aVF)",
+      "Oder AV-Block I. Grades (PQ-Zeit >200 ms) bei RSB",
+      "Kombination der jeweiligen EKG-Kriterien der Einzelblockierungen"
+    ],
+    "treatment": "Oft liegen fortgeschrittenes Alter und strukturelle Herzerkrankungen vor. Ein Voranschreiten zu einem kompletten Block ist eher selten. Bei Synkopen sollte differenziert werden zwischen intermittierend auftretender kompletter Blockierung und ventrikulären Tachyarrhythmien. Eine sorgfältige Aufarbeitung des kardialen Status ist notwendig. Schrittmacherimplantation bei symptomatischen höhergradigen AV-Blockierungen.",
+    "references": [
+      "Surawicz B, et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: part III: intraventricular conduction disturbances. Circulation. 2009;119:e235-e240.",
+      "Brignole M, et al. 2013 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy. Eur Heart J. 2013;34:2281-2329.",
+      "Fokus-EKG: Faszikuläre Blockierungen. https://www.fokus-ekg.de/inhalt-von-a-z/leitungssst%C3%B6rungen/faszikul%C3%A4re-blockierungen/"
+    ]
+  },
+  {
+    "id": 206,
+    "name": "Trifaszikulärer Block",
+    "description": "Komplett: AV-Block III°; Inkomplett: RSB + Faszikelblock + AV-Block I°",
+    "categoryId": 2,
+    "imageNames": ["trifb_1", "trifb_2", "trifb_3"],
+    "imageDescriptions": [
+        "88-jähriger Patient. Inkompletter trifaszikulärer Block (RSB, LAH und AV-Block I. Grades). Die Dauer des PQ-Intervalls beträgt 380 ms. Dieses sehr lange Intervall spricht für eine infrahissäre Leitungsstörung im verbleibendem Schenkel.", "Kompletter trifaszikulärer Block mit AV-Block III. Grades",
+        "Inkompletter trifaszikulärer Block mit Rechtsschenkelblock, AV-Block I und Block im linksanterioren Faszikel; alternativ kann der Block auch im linksposterioren Faszikel vorliegen.",
+        "Kompletter trifaszikulärer Block. Im EKG zeigt sich eine komplette Unterbrechung der atrioventrikulären Überleitung (AV- Block III. Grades)."
+    ],
+    "definition": "Von einem inkompletten trifaszikulären Block wird gesprochen, wenn zusätzlich zu einem Rechtsschenkelblock und einem Faszikelblock ein AV-Block I. Grades (mit Verzögerung im Bereich des His-Bündels) vorliegt. Bei einem kompletten trifaszikulären Block (Block des rechten Tawara-Schenkels und Block des linksanterioren und linksposterioren Faszikels) imponiert im EKG das Bild eines AV-Block III. Grades.",
+    "causes": [
+      "Fortgeschrittenes Alter",
+      "Ausgedehnte strukturelle Herzerkrankungen",
+      "Schwere koronare Herzerkrankung",
+      "Degenerative Erkrankungen des gesamten Reizleitungssystems",
+      "Kardiomyopathien",
+      "Extensive Myokardischämie oder -infarkt",
+      "Fibrosis des Leitungssystems",
+      "Myokarditis mit ausgedehnter Beteiligung des Leitungssystems"
+    ],
+    "ecgCharacteristics": [
+      "Inkompletter trifaszikulärer Block:",
+      "- Rechtsschenkelblock (QRS ≥120 ms, rSR' in V1/V2)",
+      "- Faszikelblock (LAH oder LPH)",
+      "- AV-Block I. Grades (PQ-Zeit >200 ms, oft deutlich verlängert)",
+      "Kompletter trifaszikulärer Block:",
+      "- AV-Block III. Grades (komplette AV-Dissoziation)",
+      "- Ersatzrhythmus aus den Ventrikeln",
+      "- Sehr lange PQ-Zeiten beim inkompletten Block (>300-400 ms) sprechen für infrahissäre Leitungsstörung"
+    ],
+    "treatment": "Siehe bifaszikulärer Block. Bei inkomplettem trifaszikulären Block mit sehr langen PQ-Zeiten (>300-400 ms) besteht erhöhtes Risiko für kompletten AV-Block. His-Bündel-Elektrokardiographie kann zur Risikostratifikation hilfreich sein. Bei verlängertem HV-Intervall (>70-100 ms) sollte Schrittmacherimplantation erwogen werden. Kompletter trifaszikulärer Block erfordert permanente Schrittmachertherapie.",
+    "references": [
+      "Surawicz B, et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: part III: intraventricular conduction disturbances. Circulation. 2009;119:e235-e240.",
+      "Brignole M, et al. 2013 ESC Guidelines on cardiac pacing and cardiac resynchronization therapy. Eur Heart J. 2013;34:2281-2329.",
+      "Scheinman MM, et al. Value of the H-Q interval in patients with bundle branch block and the role of prophylactic permanent pacing. Am J Cardiol. 1982;50:1316-1322.",
+      "Fokus-EKG: Faszikuläre Blockierungen. https://www.fokus-ekg.de/inhalt-von-a-z/leitungssst%C3%B6rungen/faszikul%C3%A4re-blockierungen/"
+    ]
   }
 ]
