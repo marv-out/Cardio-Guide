@@ -89,6 +89,8 @@ struct FavoritesView: View {
         isLoading = true
         defer { isLoading = false }
         
+        print("🔄 Lade Favoriten...")
+        
         // Lade alle Kategorien um Namen zu bekommen
         let categories = dataManager.getCategories()
         let categoryMap = Dictionary(uniqueKeysWithValues: categories.map { ($0.id, $0.name) })
@@ -97,15 +99,29 @@ struct FavoritesView: View {
         
         // Durchlaufe alle Kategorien und sammle favorisierte Pathologien
         for category in categories {
-            let pathologies = dataManager.getPathologies(for: category.id)
+            print("📂 Prüfe Kategorie: \(category.name) (ID: \(category.id))")
             
+            let pathologies = dataManager.getPathologies(for: category.id)
+            print("   Gefundene Pathologien: \(pathologies.count)")
+            
+            var categoryFavorites = 0
             for pathology in pathologies {
-                if let userData = dataManager.getUserData(for: pathology.id),
-                   userData.isFavorite {
-                    allFavorites.append(pathology)
+                if let userData = dataManager.getUserData(for: pathology.id) {
+                    if userData.isFavorite {
+                        allFavorites.append(pathology)
+                        categoryFavorites += 1
+                        print("   ⭐ Favorit gefunden: \(pathology.name)")
+                    }
+                } else {
+                    // Auch prüfen, ob Pathologie trotzdem als Favorit markiert sein könnte
+                    // (für den Fall, dass SwiftData-Sync nicht vollständig war)
+                    print("   ⚠️ Keine UserData für: \(pathology.name) (ID: \(pathology.id))")
                 }
             }
+            print("   Favoriten in dieser Kategorie: \(categoryFavorites)")
         }
+        
+        print("✅ Gesamt gefundene Favoriten: \(allFavorites.count)")
         
         favoritePathologies = allFavorites
         
@@ -113,6 +129,8 @@ struct FavoritesView: View {
         groupedFavorites = Dictionary(grouping: allFavorites) { pathology in
             categoryMap[pathology.categoryId] ?? "Unbekannte Kategorie"
         }
+        
+        print("📊 Gruppierte Favoriten: \(groupedFavorites.keys.sorted())")
     }
     
     private func removeFavorite(_ pathology: EKGPathology) {

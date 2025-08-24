@@ -172,5 +172,64 @@
       "Kovesdy CP, et al. Management of Hyperkalemia: An Update for the Internist. Am J Med. 2015;128:1281-1287.",
       "Durfey N, et al. Severe Hyperkalemia: Can the Electrocardiogram Risk Stratify for Short-term Adverse Events? West J Emerg Med. 2017;18:963-971."
     ]
+  },
+  {
+    "id": 201,
+    "name": "Linksschenkelblock",
+    "description": "Leitungsstörung im linken Tawara-Schenkel",
+    "categoryId": 2,
+    "imageNames": ["lsb_1", "lsb_2"],
+    "definition": "Ein Linksschenkelblock (LSB) ist eine intraventrikuläre Leitungsstörung, bei der die Erregungsleitung über den linken Tawara-Schenkel verzögert oder blockiert ist. Dies führt zu einer charakteristischen Verbreiterung und Deformierung des QRS-Komplexes.",
+    "causes": [
+      "Koronare Herzkrankheit",
+      "Arterielle Hypertonie",
+      "Aortenklappenstenose",
+      "Kardiomyopathien",
+      "Myokarditis",
+      "Fibrosis des Reizleitungssystems",
+      "Idiopathisch (Lev-Krankheit, Lenegre-Krankheit)"
+    ],
+    "ecgCharacteristics": [
+      "QRS-Breite ≥120 ms",
+      "Breite, gekerbte oder gespaltene R-Zacken in I, aVL, V5, V6",
+      "Fehlende Q-Zacken in I, V5, V6",
+      "RS- oder rS-Komplexe in V1-V3",
+      "ST-Senkung und T-Wellen-Inversion in I, aVL, V5, V6",
+      "Linksachsenabweichung möglich"
+    ],
+    "treatment": "Die Behandlung richtet sich nach der Grunderkrankung. Bei asymptomatischen Patienten ist meist keine spezielle Therapie erforderlich. Bei symptomatischer Herzinsuffizienz kann eine kardiale Resynchronisationstherapie (CRT) indiziert sein. Regelmäßige kardiologische Kontrollen sind empfohlen.",
+    "references": [
+      "Surawicz B, et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: part III: intraventricular conduction disturbances. Circulation. 2009;119:e235-e240.",
+      "Strauss DG, et al. Defining left bundle branch block in the era of cardiac resynchronization therapy. Am J Cardiol. 2011;107:927-934."
+    ]
+  },
+  {
+    "id": 202,
+    "name": "Rechtsschenkelblock",
+    "description": "Leitungsstörung im rechten Tawara-Schenkel",
+    "categoryId": 2,
+    "imageNames": ["rsb_1", "rsb_2"],
+    "definition": "Ein Rechtsschenkelblock (RSB) ist eine intraventrikuläre Leitungsstörung, bei der die Erregungsleitung über den rechten Tawara-Schenkel verzögert oder blockiert ist. Dies führt zu einer charakteristischen Verbreiterung und Deformierung des QRS-Komplexes.",
+    "causes": [
+      "Angeborene Herzfehler (z.B. Vorhofseptumdefekt)",
+      "Pulmonale Hypertonie",
+      "Lungenembolie",
+      "Rechtsherzbelastung",
+      "Koronare Herzkrankheit",
+      "Kardiomyopathien",
+      "Idiopathisch (häufig bei jungen, gesunden Personen)"
+    ],
+    "ecgCharacteristics": [
+      "QRS-Breite ≥120 ms (komplett) oder 100-119 ms (inkomplett)",
+      "rSR'-, rsR'- oder rSr'-Konfiguration in V1, V2",
+      "Breite S-Zacken in I, aVL, V5, V6",
+      "Normale Q-Zacken in den Ableitungen mit R-Zacken",
+      "ST-Senkung und T-Wellen-Inversion in V1, V2 möglich"
+    ],
+    "treatment": "Bei asymptomatischen Patienten ist meist keine Behandlung erforderlich. Die Therapie richtet sich nach der Grunderkrankung. Bei Rechtsherzbelastung sollte die Ursache behandelt werden. Regelmäßige Kontrollen sind bei neu aufgetretenem RSB empfohlen.",
+    "references": [
+      "Surawicz B, et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: part III: intraventricular conduction disturbances. Circulation. 2009;119:e235-e240.",
+      "Willems JL, et al. The diagnostic performance of computer programs for the interpretation of electrocardiograms. N Engl J Med. 1991;325:1767-1773."
+    ]
   }
 ]
