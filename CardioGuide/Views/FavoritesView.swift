@@ -66,12 +66,15 @@ struct FavoritesView: View {
             ForEach(groupedFavorites.keys.sorted(), id: \.self) { categoryName in
                 Section(categoryName) {
                     ForEach(groupedFavorites[categoryName] ?? [], id: \.id) { pathology in
-                        FavoritePathologyRow(
-                            pathology: pathology,
-                            onRemoveFavorite: {
-                                removeFavorite(pathology)
-                            }
-                        )
+                        NavigationLink(destination: PathologyDetailView(pathology: pathology)) {
+                            FavoritePathologyRow(
+                                pathology: pathology,
+                                onRemoveFavorite: {
+                                    removeFavorite(pathology)
+                                }
+                            )
+                        }
+                        .buttonStyle(PlainButtonStyle())
                     }
                 }
             }
@@ -174,13 +177,10 @@ struct FavoritePathologyRow: View {
             
             Spacer()
             
-            // Favoriten-Button
-            Button(action: onRemoveFavorite) {
-                Image(systemName: "heart.fill")
-                    .foregroundColor(.red)
-                    .font(.title3)
-            }
-            .buttonStyle(.plain)
+            // Navigation Indicator
+            Image(systemName: "heart.fill")
+                .font(.caption)
+                .foregroundColor(.red)
         }
         .padding(.vertical, 4)
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
