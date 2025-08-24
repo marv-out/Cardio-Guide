@@ -59,11 +59,14 @@ struct CategoryCardView: View {
                 .fontWeight(.semibold)
                 .foregroundColor(colorScheme == .dark ? .white : .primary)
                 .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+                .frame(maxWidth: .infinity, minHeight: 44)
                 .padding(.horizontal, 8)
                 .padding(.bottom, 12)
                 .accessibilityAddTraits(.isHeader)
         }
+        .frame(height: 180)
         .padding(12)
         .background(
             RoundedRectangle(cornerRadius: 16)
