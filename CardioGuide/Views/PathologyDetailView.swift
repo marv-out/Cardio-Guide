@@ -120,12 +120,29 @@ struct PathologyDetailView: View {
             HStack(spacing: 4) {
                 ForEach(1...5, id: \.self) { star in
                     Button {
-                        updateRating(star)
+                        if personalRating == star {
+                            // If tapping the same star, reset to 0
+                            updateRating(0)
+                        } else {
+                            updateRating(star)
+                        }
                     } label: {
                         Image(systemName: star <= personalRating ? "star.fill" : "star")
                             .foregroundColor(.yellow)
                             .font(.caption)
                     }
+                }
+                
+                // Clear rating button (only show if rating > 0)
+                if personalRating > 0 {
+                    Button {
+                        updateRating(0)
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundColor(.secondary)
+                            .font(.caption2)
+                    }
+                    .padding(.leading, 4)
                 }
             }
             
