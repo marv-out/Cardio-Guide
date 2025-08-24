@@ -13,6 +13,9 @@ struct CardioGuideApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Item.self,
+            PathologyEntity.self,
+            CategoryEntity.self,
+            UserPathologyData.self
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
@@ -26,6 +29,16 @@ struct CardioGuideApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .onAppear {
+                    // Initialize DataSyncManager with ModelContext
+                    let context = sharedModelContainer.mainContext
+                    DataSyncManager.shared.setModelContext(context)
+                    
+                    // Perform initial data sync
+                    Task {
+                        await DataSyncManager.shared.loadAndSyncData()
+                    }
+                }
         }
         .modelContainer(sharedModelContainer)
     }

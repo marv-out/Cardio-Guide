@@ -9,6 +9,7 @@ struct HomeView: View {
     
     // Lade Kategorien aus dem DataManager
     @State private var categories: [EKGCategory] = []
+    @State private var isLoading = false
     
     // Grid layout configuration
     private var gridLayout: [GridItem] {
@@ -44,15 +45,32 @@ struct HomeView: View {
             .background(colorScheme == .dark ? Color(UIColor.systemBackground) : Color(UIColor.systemGroupedBackground))
             .navigationTitle("EKG Pathologien")
             .navigationBarTitleDisplayMode(.large)
+            .refreshable {
+                // Pull-to-Refresh: Sync mit JSON-Daten
+                await refreshData()
+            }
             .onAppear {
-                // Lade Kategorien aus dem DataManager
+                // Lade Kategorien beim ersten Erscheinen
                 loadCategories()
             }
         }
     }
     
     private func loadCategories() {
-        // Verwende den DataManager, um Kategorien zu laden
-        categories = EKGDataManager.shared.loadCategories()
+        // Verwende den DataSyncManager, um Kategorien zu laden
+        categories = DataSyncManager.shared.getCategories()
+    }
+    
+    @MainActor
+    private func refreshData() async {
+        isLoading = true
+        
+        // Sync alle Daten mit JSON
+        await DataSyncManager.shared.loadAndSyncData()
+        
+        // Lade aktualisierte Kategorien
+        loadCategories()
+        
+        isLoading = false
     }
 }
