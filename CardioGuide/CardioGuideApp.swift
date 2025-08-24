@@ -29,6 +29,8 @@ struct CardioGuideApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(ThemeManager.shared)
+                .preferredColorScheme(ThemeManager.shared.currentTheme.colorScheme)
                 .onAppear {
                     // Initialize DataSyncManager with ModelContext
                     let context = sharedModelContainer.mainContext
