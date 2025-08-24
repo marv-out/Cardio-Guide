@@ -93,23 +93,7 @@ struct PathologyImageCarousel: View {
                 .tabViewStyle(PageTabViewStyle(indexDisplayMode: .automatic))
                 .frame(height: 300) // Größer: 200 → 300
                 
-                // Statische Bildunterschrift aus JSON
-                if selectedImageIndex < imageDescriptions.count && !imageDescriptions[selectedImageIndex].isEmpty {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Bildbeschreibung:")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                        
-                        Text(imageDescriptions[selectedImageIndex])
-                            .font(.body)
-                            .foregroundColor(.primary)
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 8)
-                            .background(Color(.systemGray6))
-                            .cornerRadius(8)
-                    }
-                    .padding(.horizontal)
-                }
+
             } else {
                 // Fallback: Kein Bild verfügbar
                 PlaceholderImageView()
@@ -119,6 +103,7 @@ struct PathologyImageCarousel: View {
         .fullScreenCover(isPresented: $showingFullscreen) {
             FullscreenImageView(
                 imageNames: imageNames,
+                imageDescriptions: imageDescriptions,
                 initialIndex: selectedImageIndex
             )
         }
@@ -128,12 +113,14 @@ struct PathologyImageCarousel: View {
 /// Vollbild-Ansicht für Pathologie-Bilder mit Swipe-Navigation
 struct FullscreenImageView: View {
     let imageNames: [String]
+    let imageDescriptions: [String]
     let initialIndex: Int
     @State private var currentIndex: Int
     @Environment(\.dismiss) private var dismiss
     
-    init(imageNames: [String], initialIndex: Int = 0) {
+    init(imageNames: [String], imageDescriptions: [String] = [], initialIndex: Int = 0) {
         self.imageNames = imageNames
+        self.imageDescriptions = imageDescriptions
         self.initialIndex = initialIndex
         self._currentIndex = State(initialValue: initialIndex)
     }
@@ -162,23 +149,37 @@ struct FullscreenImageView: View {
                     }
                     .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never))
                     
-                    // Bild-Indikator
+                    // Bild-Indikator und Beschreibung
                     VStack {
                         Spacer()
                         
                         HStack {
-                            Text("\(currentIndex + 1) von \(imageNames.count)")
-                                .foregroundColor(.white)
-                                .font(.caption)
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 6)
-                                .background(Color.black.opacity(0.6))
-                                .cornerRadius(12)
-                            
+                            VStack(alignment: .leading, spacing: 12) {
+                                // Bildbeschreibung (falls vorhanden)
+                                if currentIndex < imageDescriptions.count && !imageDescriptions[currentIndex].isEmpty {
+                                    Text(imageDescriptions[currentIndex])
+                                        .font(.body)
+                                        .foregroundColor(.white)
+                                        .multilineTextAlignment(.leading)
+                                        .padding(.horizontal, 16)
+                                        .padding(.vertical, 12)
+                                        .background(Color.black.opacity(0.7))
+                                        .cornerRadius(12)
+                                }
+                                
+                                // Seitenindikator
+                                Text("\(currentIndex + 1) von \(imageNames.count)")
+                                    .foregroundColor(.white)
+                                    .font(.caption)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 6)
+                                    .background(Color.black.opacity(0.6))
+                                    .cornerRadius(12)
+                            }
                             Spacer()
                         }
+                        .padding(.horizontal, 20)
                         .padding(.bottom, 50)
-                        .padding(.leading, 20)
                     }
                 }
             }
