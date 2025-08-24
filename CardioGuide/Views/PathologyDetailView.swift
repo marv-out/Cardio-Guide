@@ -11,95 +11,114 @@ struct PathologyDetailView: View {
     
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                // EKG Images
-                PathologyImageCarousel(
-                    imageNames: pathology.imageNames,
-                    imageDescriptions: pathology.imageDescriptions ?? []
-                )
-                
-                // User Actions Bar
-                userActionsBar
-                
-                VStack(alignment: .leading, spacing: 16) {
-                    // Pathology Info
-                    VStack(alignment: .leading, spacing: 8) {
+            LazyVStack(alignment: .leading, spacing: 0) {
+                // Main Content
+                VStack(alignment: .leading, spacing: 24) {
+                    // Header Section
+                    VStack(alignment: .leading, spacing: 12) {
                         Text(pathology.name)
-                            .font(.title)
+                            .font(.largeTitle)
                             .fontWeight(.bold)
+                            .foregroundStyle(.primary)
                         
                         Text(pathology.description)
-                            .font(.body)
+                            .font(.title3)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(nil)
                     }
+                    .padding(.horizontal, 16)
                     
-                    // EKG-Merkmale (immer sichtbar)
+                    // EKG Images with improved presentation
+                    PathologyImageCarousel(
+                        imageNames: pathology.imageNames,
+                        imageDescriptions: pathology.imageDescriptions ?? []
+                    )
+                    .background(Color(UIColor.systemGray6))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .padding(.horizontal, 16)
+                    .padding(.top, 1)
+                    
+                    // User Actions Bar
+                    userActionsBar
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 8)
+                    
+                    // EKG-Merkmale (Prominent Display)
                     if let characteristics = pathology.ecgCharacteristics, !characteristics.isEmpty {
-                        SectionView(title: "EKG-Merkmale", content: characteristics.joined(separator: "\n• "))
+                        VStack(alignment: .leading, spacing: 16) {
+                            HStack {
+                                Image(systemName: "waveform.path.ecg")
+                                    .foregroundStyle(.red)
+                                    .font(.title2)
+                                Text("EKG-Merkmale")
+                                    .font(.title2)
+                                    .fontWeight(.semibold)
+                                Spacer()
+                            }
+                            
+                            VStack(alignment: .leading, spacing: 12) {
+                                ForEach(characteristics, id: \.self) { characteristic in
+                                    HStack(alignment: .top, spacing: 12) {
+                                        Circle()
+                                            .fill(.red)
+                                            .frame(width: 6, height: 6)
+                                            .padding(.top, 8)
+                                        
+                                        Text(characteristic)
+                                            .font(.body)
+                                            .foregroundStyle(.primary)
+                                            .lineLimit(nil)
+                                        
+                                        Spacer()
+                                    }
+                                }
+                            }
+                        }
+                        .padding(20)
+                        .background(Color(.systemBackground))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 16)
+                                .stroke(Color(.systemGray4), lineWidth: 1)
+                        )
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .padding(.horizontal, 16)
                     }
                     
-                    // Ausklappbare Sektionen
-                    Group {
+                    // Collapsible Sections
+                    VStack(spacing: 12) {
                         if let definition = pathology.definition {
-                            DisclosureGroup("Definition") {
-                                Text(definition)
-                                    .font(.body)
-                                    .padding(.top, 8)
-                            }
-                            .padding(.vertical, 4)
+                            ModernDisclosureGroup(
+                                title: "Definition",
+                                icon: "book.closed",
+                                content: definition
+                            )
                         }
                         
                         if let causes = pathology.causes, !causes.isEmpty {
-                            DisclosureGroup("Ursachen") {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    ForEach(causes, id: \.self) { cause in
-                                        HStack(alignment: .top) {
-                                            Text("•")
-                                                .font(.body)
-                                            Text(cause)
-                                                .font(.body)
-                                        }
-                                    }
-                                }
-                                .padding(.top, 8)
-                            }
-                            .padding(.vertical, 4)
+                            ModernDisclosureGroup(
+                                title: "Ursachen",
+                                icon: "exclamationmark.triangle",
+                                listContent: causes
+                            )
                         }
                         
                         if let treatment = pathology.treatment {
-                            DisclosureGroup("Behandlung") {
-                                Text(treatment)
-                                    .font(.body)
-                                    .padding(.top, 8)
-                            }
-                            .padding(.vertical, 4)
+                            ModernDisclosureGroup(
+                                title: "Behandlung",
+                                icon: "cross.case",
+                                content: treatment
+                            )
                         }
                         
                         if let references = pathology.references, !references.isEmpty {
-                            DisclosureGroup("Referenzen") {
-                                VStack(alignment: .leading, spacing: 8) {
-                                    ForEach(references, id: \.self) { reference in
-                                        if reference.contains("http") {
-                                            if let url = extractURL(from: reference) {
-                                                Link(reference, destination: url)
-                                                    .font(.caption)
-                                                    .foregroundColor(.blue)
-                                            } else {
-                                                Text(reference)
-                                                    .font(.caption)
-                                                    .foregroundColor(.secondary)
-                                            }
-                                        } else {
-                                            Text(reference)
-                                                .font(.caption)
-                                                .foregroundColor(.secondary)
-                                        }
-                                    }
-                                }
-                                .padding(.top, 8)
-                            }
-                            .padding(.vertical, 4)
+                            ModernDisclosureGroup(
+                                title: "Referenzen",
+                                icon: "link",
+                                references: references
+                            )
                         }
                     }
+                    .padding(.horizontal, 16)
                     
                     // User Progress Section
                     if userData != nil {
@@ -440,5 +459,169 @@ struct ReferenceItemView: View {
         if let url = URL(string: scholarURL) {
             openURL(url)
         }
+    }
+}
+
+// MARK: - Modern Disclosure Group Component
+
+struct ModernDisclosureGroup: View {
+    let title: String
+    let icon: String
+    let content: String?
+    let listContent: [String]?
+    let references: [String]?
+    
+    @State private var isExpanded = false
+    
+    init(title: String, icon: String, content: String) {
+        self.title = title
+        self.icon = icon
+        self.content = content
+        self.listContent = nil
+        self.references = nil
+    }
+    
+    init(title: String, icon: String, listContent: [String]) {
+        self.title = title
+        self.icon = icon
+        self.content = nil
+        self.listContent = listContent
+        self.references = nil
+    }
+    
+    init(title: String, icon: String, references: [String]) {
+        self.title = title
+        self.icon = icon
+        self.content = nil
+        self.listContent = nil
+        self.references = references
+    }
+    
+    var body: some View {
+        VStack(spacing: 0) {
+            // Header
+            Button(action: {
+                withAnimation(.easeInOut(duration: 0.3)) {
+                    isExpanded.toggle()
+                }
+            }) {
+                HStack(spacing: 12) {
+                    Image(systemName: icon)
+                        .foregroundStyle(.blue)
+                        .font(.title3)
+                        .frame(width: 24, height: 24)
+                    
+                    Text(title)
+                        .font(.headline)
+                        .fontWeight(.medium)
+                        .foregroundStyle(.primary)
+                    
+                    Spacer()
+                    
+                    Image(systemName: "chevron.right")
+                        .foregroundStyle(.secondary)
+                        .font(.caption)
+                        .rotationEffect(.degrees(isExpanded ? 90 : 0))
+                        .animation(.easeInOut(duration: 0.3), value: isExpanded)
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+            }
+            .buttonStyle(PlainButtonStyle())
+            
+            // Content
+            if isExpanded {
+                VStack(alignment: .leading, spacing: 0) {
+                    Divider()
+                        .padding(.horizontal, 16)
+                    
+                    if let content = content {
+                        Text(content)
+                            .font(.body)
+                            .foregroundStyle(.primary)
+                            .lineLimit(nil)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 16)
+                    }
+                    
+                    if let listContent = listContent {
+                        VStack(alignment: .leading, spacing: 12) {
+                            ForEach(listContent, id: \.self) { item in
+                                HStack(alignment: .top, spacing: 12) {
+                                    Circle()
+                                        .fill(.blue)
+                                        .frame(width: 6, height: 6)
+                                        .padding(.top, 8)
+                                    
+                                    Text(item)
+                                        .font(.body)
+                                        .foregroundStyle(.primary)
+                                        .lineLimit(nil)
+                                    
+                                    Spacer()
+                                }
+                            }
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 16)
+                    }
+                    
+                    if let references = references {
+                        VStack(alignment: .leading, spacing: 12) {
+                            ForEach(references, id: \.self) { reference in
+                                if reference.contains("http") {
+                                    if let url = extractURL(from: reference) {
+                                        Link(reference, destination: url)
+                                            .font(.footnote)
+                                            .foregroundColor(.blue)
+                                            .lineLimit(nil)
+                                    } else {
+                                        Text(reference)
+                                            .font(.footnote)
+                                            .foregroundStyle(.secondary)
+                                            .lineLimit(nil)
+                                    }
+                                } else {
+                                    Text(reference)
+                                        .font(.footnote)
+                                        .foregroundStyle(.secondary)
+                                        .lineLimit(nil)
+                                }
+                            }
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 16)
+                    }
+                }
+                .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+        }
+        .background(Color(UIColor.systemBackground))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12)
+                .stroke(Color(UIColor.systemGray4), lineWidth: 1)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+    
+    private func extractURL(from text: String) -> URL? {
+        let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue)
+        let matches = detector?.matches(in: text, options: [], range: NSRange(location: 0, length: text.utf16.count))
+        
+        if let match = matches?.first, let url = match.url {
+            return url
+        }
+        
+        if text.contains("doi:") {
+            let doiPattern = "doi:([0-9a-zA-Z./\\-_]+)"
+            if let regex = try? NSRegularExpression(pattern: doiPattern),
+               let match = regex.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)),
+               let doiRange = Range(match.range(at: 1), in: text) {
+                let doi = String(text[doiRange])
+                return URL(string: "https://doi.org/\(doi)")
+            }
+        }
+        
+        return nil
     }
 }
