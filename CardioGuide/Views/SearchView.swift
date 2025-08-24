@@ -5,9 +5,25 @@ import Foundation
 import UIKit
 #endif
 
+enum SortOption: String, CaseIterable {
+    case alphabetical = "alphabetical"
+    case category = "category"
+    case none = "none"
+    
+    var displayName: String {
+        switch self {
+        case .alphabetical: return "Alphabetisch"
+        case .category: return "Nach Kategorie"
+        case .none: return "Alle anzeigen"
+        }
+    }
+}
+
 struct SearchView: View {
     @State private var searchText = ""
     @State private var isSearching = false
+    @State private var sortOption: SortOption = .category
+    @State private var selectedCategoryFilter: Int? = nil
     @Environment(\.colorScheme) private var colorScheme
     
     // Sample data for all pathologies across categories
@@ -45,15 +61,35 @@ struct SearchView: View {
         ]
     }
     
-    // Filtered results based on search text
-    private var searchResults: [EKGPathology] {
-        if searchText.isEmpty {
-            return allPathologies
-        } else {
-            return allPathologies.filter { pathology in
+    // Filtered results based on search text and category filter
+    private var filteredResults: [EKGPathology] {
+        var results = allPathologies
+        
+        // Apply search filter
+        if !searchText.isEmpty {
+            results = results.filter { pathology in
                 pathology.name.lowercased().contains(searchText.lowercased()) ||
                 pathology.description.lowercased().contains(searchText.lowercased())
             }
+        }
+        
+        // Apply category filter
+        if let categoryFilter = selectedCategoryFilter {
+            results = results.filter { $0.categoryId == categoryFilter }
+        }
+        
+        return results
+    }
+    
+    // Sorted results based on sort option
+    private var searchResults: [EKGPathology] {
+        switch sortOption {
+        case .alphabetical:
+            return filteredResults.sorted { $0.name < $1.name }
+        case .category:
+            return filteredResults.sorted { $0.categoryId < $1.categoryId }
+        case .none:
+            return filteredResults
         }
     }
     
@@ -110,20 +146,60 @@ struct SearchView: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Menu {
-                        Button(action: {}) {
-                            Label("Alle anzeigen", systemImage: "list.bullet")
+                        // Sortierungsoptionen
+                        Section("Sortierung") {
+                            ForEach(SortOption.allCases, id: \.self) { option in
+                                Button {
+                                    sortOption = option
+                                } label: {
+                                    HStack {
+                                        Text(option.displayName)
+                                        if sortOption == option {
+                                            Spacer()
+                                            Image(systemName: "checkmark")
+                                        }
+                                    }
+                                }
+                            }
                         }
-                        Button(action: {}) {
-                            Label("Nach Kategorie filtern", systemImage: "folder")
-                        }
-                        Button(action: {}) {
-                            Label("Nach Alphabet sortieren", systemImage: "arrow.up.arrow.down")
+                        
+                        // Kategoriefilter
+                        Section("Filter nach Kategorie") {
+                            Button {
+                                selectedCategoryFilter = nil
+                            } label: {
+                                HStack {
+                                    Text("Alle Kategorien")
+                                    if selectedCategoryFilter == nil {
+                                        Spacer()
+                                        Image(systemName: "checkmark")
+                                    }
+                                }
+                            }
+                            
+                            ForEach([1, 2, 3, 4, 5, 6], id: \.self) { categoryId in
+                                Button {
+                                    selectedCategoryFilter = categoryId
+                                } label: {
+                                    HStack {
+                                        Circle()
+                                            .fill(categoryColor(for: categoryId))
+                                            .frame(width: 12, height: 12)
+                                        Text(categoryName(for: categoryId))
+                                        if selectedCategoryFilter == categoryId {
+                                            Spacer()
+                                            Image(systemName: "checkmark")
+                                        }
+                                    }
+                                }
+                            }
                         }
                     } label: {
-                        Image(systemName: "ellipsis.circle")
+                        Image(systemName: selectedCategoryFilter != nil ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
                             .symbolRenderingMode(.hierarchical)
+                            .foregroundColor(selectedCategoryFilter != nil ? .blue : .primary)
                     }
-                    .accessibilityLabel("Filteroptionen")
+                    .accessibilityLabel("Filter- und Sortieroptionen")
                 }
             }
             #endif
