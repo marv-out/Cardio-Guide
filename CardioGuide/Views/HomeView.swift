@@ -21,12 +21,6 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     // Header
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("EKG Pathologien")
-                            .font(.system(size: 32, weight: .bold, design: .rounded))
-                            .foregroundColor(.primary)
-                            .padding(.horizontal)
-                            .accessibilityAddTraits(.isHeader)
-                        
                         Text("Wähle eine Kategorie")
                             .font(.subheadline)
                             .foregroundColor(.secondary)
@@ -48,17 +42,8 @@ struct HomeView: View {
                 .padding(.bottom)
             }
             .background(colorScheme == .dark ? Color(UIColor.systemBackground) : Color(UIColor.systemGroupedBackground))
-            .navigationTitle("Home")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button(action: {
-                        // Favoriten-Aktion hier
-                    }) {
-                        Label("Favoriten", systemImage: "star")
-                    }
-                }
-            }
+            .navigationTitle("EKG Pathologien")
+            .navigationBarTitleDisplayMode(.large)
             .onAppear {
                 // Lade Kategorien aus dem DataManager
                 loadCategories()
