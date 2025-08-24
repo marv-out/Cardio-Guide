@@ -4,8 +4,9 @@ import SwiftData
 struct ProfileView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var totalFavorites = 0
-    @State private var totalViewed = 0
+    @State private var mostViewedPathology = "Keine Daten"
     @State private var categoriesWithFavorites = 0
+    @State private var masteredProgress = "0%"
     @State private var showingResetAlert = false
     
     var body: some View {
@@ -46,8 +47,8 @@ struct ProfileView: View {
                         )
                         
                         StatCard(
-                            title: "Angesehen",
-                            value: "\(totalViewed)",
+                            title: "Meist angesehen",
+                            value: mostViewedPathology,
                             icon: "eye.fill",
                             color: .blue
                         )
@@ -60,10 +61,10 @@ struct ProfileView: View {
                         )
                         
                         StatCard(
-                            title: "Fortschritt",
-                            value: "\(Int((Double(totalViewed) / 8.0) * 100))%",
-                            icon: "chart.bar.fill",
-                            color: .orange
+                            title: "Gemeistert",
+                            value: masteredProgress,
+                            icon: "star.circle.fill",
+                            color: .purple
                         )
                     }
                 }
@@ -86,20 +87,6 @@ struct ProfileView: View {
                             .foregroundColor(.red)
                             .padding()
                             .background(Color.red.opacity(0.1))
-                            .cornerRadius(12)
-                        }
-                        
-                        Button {
-                            // TODO: Export-Funktion
-                        } label: {
-                            HStack {
-                                Image(systemName: "square.and.arrow.up")
-                                Text("Favoriten exportieren")
-                                Spacer()
-                            }
-                            .foregroundColor(.blue)
-                            .padding()
-                            .background(Color.blue.opacity(0.1))
                             .cornerRadius(12)
                         }
                     }
@@ -130,7 +117,21 @@ struct ProfileView: View {
             let userData = try modelContext.fetch(descriptor)
             
             totalFavorites = userData.filter { $0.isFavorite }.count
-            totalViewed = userData.filter { $0.viewCount > 0 }.count
+            
+            // Finde meist angesehene Pathologie
+            if let mostViewed = userData.max(by: { $0.viewCount < $1.viewCount }),
+               mostViewed.viewCount > 0 {
+                // Lade Pathologie-Name
+                let pathologyDescriptor = FetchDescriptor<PathologyEntity>()
+                let pathologies = try modelContext.fetch(pathologyDescriptor)
+                if let pathology = pathologies.first(where: { $0.id == mostViewed.pathologyId }) {
+                    mostViewedPathology = "\(pathology.name) (\(mostViewed.viewCount)x)"
+                } else {
+                    mostViewedPathology = "Unbekannt (\(mostViewed.viewCount)x)"
+                }
+            } else {
+                mostViewedPathology = "Keine Daten"
+            }
             
             // Zähle Kategorien mit Favoriten
             let favoritePathologyIds = userData.filter { $0.isFavorite }.map { $0.pathologyId }
@@ -142,6 +143,17 @@ struct ProfileView: View {
             }.map { $0.categoryId })
             
             categoriesWithFavorites = categoriesWithFavs.count
+            
+            // Berechne Fortschritt basierend auf gemeisterten Pathologien
+            let totalPathologies = pathologies.count
+            let masteredCount = userData.filter { $0.studyProgress == .mastered }.count
+            
+            if totalPathologies > 0 {
+                let percentage = Int((Double(masteredCount) / Double(totalPathologies)) * 100)
+                masteredProgress = "\(masteredCount)/\(totalPathologies) (\(percentage)%)"
+            } else {
+                masteredProgress = "0%"
+            }
             
         } catch {
             print("❌ Fehler beim Laden der Statistiken: \(error)")
@@ -162,8 +174,9 @@ struct ProfileView: View {
             
             // Statistiken zurücksetzen
             totalFavorites = 0
-            totalViewed = 0
+            mostViewedPathology = "Keine Daten"
             categoriesWithFavorites = 0
+            masteredProgress = "0%"
             
         } catch {
             print("❌ Fehler beim Zurücksetzen: \(error)")
@@ -186,6 +199,9 @@ struct StatCard: View {
             Text(value)
                 .font(.title2)
                 .fontWeight(.bold)
+                .lineLimit(2)
+                .minimumScaleFactor(0.7)
+                .multilineTextAlignment(.center)
             
             Text(title)
                 .font(.caption)

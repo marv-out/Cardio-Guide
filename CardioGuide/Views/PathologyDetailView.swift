@@ -84,11 +84,7 @@ struct PathologyDetailView: View {
         }
         .onAppear {
             loadUserData()
-            // Increment view count
-            dataManager.updateUserData(
-                pathologyId: pathology.id,
-                incrementViewCount: true
-            )
+            incrementViewCount()
         }
     }
     
@@ -231,6 +227,13 @@ struct PathologyDetailView: View {
             notes: personalNotes
         )
         loadUserData()
+    }
+    
+    private func incrementViewCount() {
+        dataManager.updateUserData(
+            pathologyId: pathology.id,
+            incrementViewCount: true
+        )
     }
     
     private func progressIcon(for progress: StudyProgress) -> String {
