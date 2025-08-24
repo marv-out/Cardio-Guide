@@ -19,24 +19,13 @@ struct SettingsView: View {
                         
                         Spacer()
                         
-                        Menu {
+                        Picker("", selection: $themeManager.currentTheme) {
                             ForEach(AppTheme.allCases, id: \.self) { theme in
-                                Button {
-                                    themeManager.setTheme(theme)
-                                } label: {
-                                    HStack {
-                                        Text(theme.displayName)
-                                        if theme == themeManager.currentTheme {
-                                            Spacer()
-                                            Image(systemName: "checkmark")
-                                        }
-                                    }
-                                }
+                                Text(theme.displayName)
+                                    .tag(theme)
                             }
-                        } label: {
-                            Text(themeManager.currentTheme.displayName)
-                                .foregroundColor(.blue)
                         }
+                        .pickerStyle(.menu)
                     }
                 }
                 

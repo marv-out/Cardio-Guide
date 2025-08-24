@@ -33,8 +33,6 @@ class ThemeManager: ObservableObject {
     @Published var currentTheme: AppTheme {
         didSet {
             UserDefaults.standard.set(currentTheme.rawValue, forKey: "selectedTheme")
-            // Trigger UI update
-            objectWillChange.send()
         }
     }
     
@@ -44,8 +42,10 @@ class ThemeManager: ObservableObject {
     }
     
     func setTheme(_ theme: AppTheme) {
-        withAnimation(.easeInOut(duration: 0.3)) {
-            currentTheme = theme
+        DispatchQueue.main.async {
+            withAnimation(.easeInOut(duration: 0.3)) {
+                self.currentTheme = theme
+            }
         }
     }
 }

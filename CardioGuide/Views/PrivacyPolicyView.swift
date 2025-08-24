@@ -4,11 +4,6 @@ struct PrivacyPolicyView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                Text("Datenschutzerklärung")
-                    .font(.largeTitle)
-                    .fontWeight(.bold)
-                    .padding(.bottom, 10)
-                
                 Group {
                     Section {
                         Text("1. Datenverarbeitung")

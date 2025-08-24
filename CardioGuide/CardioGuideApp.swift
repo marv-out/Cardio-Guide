@@ -10,6 +10,7 @@ import SwiftData
 
 @main
 struct CardioGuideApp: App {
+    @StateObject private var themeManager = ThemeManager.shared
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Item.self,
@@ -29,8 +30,8 @@ struct CardioGuideApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .environmentObject(ThemeManager.shared)
-                .preferredColorScheme(ThemeManager.shared.currentTheme.colorScheme)
+                .environmentObject(themeManager)
+                .preferredColorScheme(themeManager.currentTheme.colorScheme)
                 .onAppear {
                     // Initialize DataSyncManager with ModelContext
                     let context = sharedModelContainer.mainContext
