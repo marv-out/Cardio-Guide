@@ -68,8 +68,10 @@ struct SearchView: View {
         // Apply search filter
         if !searchText.isEmpty {
             results = results.filter { pathology in
-                pathology.name.lowercased().contains(searchText.lowercased()) ||
-                pathology.description.lowercased().contains(searchText.lowercased())
+                let categoryName = categoryName(for: pathology.categoryId)
+                return pathology.name.lowercased().contains(searchText.lowercased()) ||
+                       pathology.description.lowercased().contains(searchText.lowercased()) ||
+                       categoryName.lowercased().contains(searchText.lowercased())
             }
         }
         

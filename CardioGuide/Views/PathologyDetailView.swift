@@ -62,7 +62,7 @@ struct PathologyDetailView: View {
                         }
                         
                         if let references = pathology.references, !references.isEmpty {
-                            SectionView(title: "Referenzen", content: references.joined(separator: "\n"))
+                            ReferencesSectionView(title: "Referenzen", references: references)
                         }
                     }
                 }
@@ -231,6 +231,130 @@ struct PathologyDetailView: View {
         case .inProgress: return .blue
         case .completed: return .green
         case .mastered: return .purple
+        }
+    }
+}
+
+// MARK: - References Section View
+
+struct ReferencesSectionView: View {
+    let title: String
+    let references: [String]
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(title)
+                .font(.headline)
+                .fontWeight(.semibold)
+            
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach(Array(references.enumerated()), id: \.offset) { index, reference in
+                    ReferenceItemView(reference: reference, index: index + 1)
+                }
+            }
+        }
+        .padding()
+        .background(Color.secondary.opacity(0.05))
+        .cornerRadius(8)
+    }
+}
+
+struct ReferenceItemView: View {
+    let reference: String
+    let index: Int
+    
+    var body: some View {
+        HStack(alignment: .top, spacing: 8) {
+            Text("\(index).")
+                .font(.caption)
+                .foregroundColor(.secondary)
+                .frame(width: 20, alignment: .leading)
+            
+            if let url = extractURL(from: reference) {
+                // Tappable link if URL found
+                Button {
+                    openURL(url)
+                } label: {
+                    Text(reference)
+                        .font(.caption)
+                        .foregroundColor(.blue)
+                        .underline()
+                        .multilineTextAlignment(.leading)
+                }
+                .buttonStyle(PlainButtonStyle())
+            } else if containsPotentialLink(reference) {
+                // Fallback for references that might be searchable
+                Button {
+                    searchReference(reference)
+                } label: {
+                    Text(reference)
+                        .font(.caption)
+                        .foregroundColor(.blue)
+                        .underline()
+                        .multilineTextAlignment(.leading)
+                }
+                .buttonStyle(PlainButtonStyle())
+            } else {
+                // Plain text for non-linkable references
+                Text(reference)
+                    .font(.caption)
+                    .foregroundColor(.primary)
+                    .multilineTextAlignment(.leading)
+            }
+            
+            Spacer()
+        }
+    }
+    
+    private func extractURL(from text: String) -> URL? {
+        // Look for URLs in the text
+        let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue)
+        let matches = detector?.matches(in: text, options: [], range: NSRange(location: 0, length: text.utf16.count))
+        
+        if let match = matches?.first, let url = match.url {
+            return url
+        }
+        
+        // Try to construct URL from common patterns
+        if text.contains("doi:") {
+            let doiPattern = "doi:([0-9a-zA-Z./\\-_]+)"
+            if let regex = try? NSRegularExpression(pattern: doiPattern),
+               let match = regex.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)),
+               let doiRange = Range(match.range(at: 1), in: text) {
+                let doi = String(text[doiRange])
+                return URL(string: "https://doi.org/\(doi)")
+            }
+        }
+        
+        return nil
+    }
+    
+    private func containsPotentialLink(_ text: String) -> Bool {
+        // Check if reference contains patterns that suggest it's searchable
+        return text.contains("et al.") || 
+               text.contains("Journal") || 
+               text.contains("doi:") ||
+               text.contains("PMID:") ||
+               text.contains("ISBN:") ||
+               text.lowercased().contains("textbook") ||
+               text.lowercased().contains("edition")
+    }
+    
+    private func openURL(_ url: URL) {
+        #if os(iOS)
+        UIApplication.shared.open(url)
+        #elseif os(macOS)
+        NSWorkspace.shared.open(url)
+        #endif
+    }
+    
+    private func searchReference(_ reference: String) {
+        // Create a Google Scholar search URL
+        let searchQuery = reference.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+        let scholarURL = "https://scholar.google.com/scholar?q=\(searchQuery)"
+        
+        if let url = URL(string: scholarURL) {
+            openURL(url)
         }
     }
 }
