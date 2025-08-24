@@ -12,17 +12,12 @@ struct PathologyDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                // EKG Image Placeholder
-                ZStack {
-                    Rectangle()
-                        .fill(Color.gray.opacity(0.2))
-                        .frame(height: 200)
-                    
-                    Image(systemName: "waveform.path.ecg")
-                        .font(.system(size: 60))
-                        .foregroundColor(.gray)
-                }
-                .cornerRadius(12)
+                // EKG Images
+                PathologyImageCarousel(imageNames: pathology.imageNames)
+                    .onAppear {
+                        print("📱 PathologyDetailView: Lade Pathologie: \(pathology.name)")
+                        print("🖼️ PathologyDetailView: ImageNames: \(pathology.imageNames)")
+                    }
                 
                 // User Actions Bar
                 userActionsBar
@@ -83,9 +78,10 @@ struct PathologyDetailView: View {
             )
         }
         .onAppear {
+            print("🚀 PathologyDetailView onAppear: \(pathology.name)")
+            print("🖼️ Pathology imageNames: \(pathology.imageNames)")
             loadUserData()
-            incrementViewCount()
-        }
+            incrementViewCount()        }
     }
     
     // MARK: - User Actions Bar
