@@ -24,7 +24,7 @@ struct ContentView: View {
                     Label("Search", systemImage: "magnifyingglass")
                 }
             
-            SettingsView()
+            FavoritesView()
                 .tabItem {
                     Label("Favorites", systemImage: "star")
                 }
