@@ -182,32 +182,49 @@
   {
     "id": 201,
     "name": "Linksschenkelblock",
-    "description": "Leitungsstörung im linken Tawara-Schenkel",
+    "description": "Blockierung oder starke Verzögerung der Erregungsleitung im linken Tawara-Schenkel",
     "categoryId": 2,
-    "imageNames": ["lsb_1", "lsb_2"],
-    "imageDescriptions": ["Kompletter Linksschenkelblock mit breiten QRS-Komplexen", "LSB mit charakteristischen M-förmigen QRS in V6"],
-    "definition": "Ein Linksschenkelblock (LSB) ist eine intraventrikuläre Leitungsstörung, bei der die Erregungsleitung über den linken Tawara-Schenkel verzögert oder blockiert ist. Dies führt zu einer charakteristischen Verbreiterung und Deformierung des QRS-Komplexes.",
+    "imageNames": ["lsb_0", "lsb_1", "lsb_2", "lsb_3", "lsb_4", "lsb_5"],
+    "imageDescriptions": [
+        "Kompletter Linksschenkelblock bei dilatativer Kardiomyopathie (66-jähriger Mann, EF 37 %). Als Hinweis auf einen tatsächlichen Linksschenkelblock (nach Strauss) finden sich QRS-Kerbungen in I und aVL. Extremitätenableitungen. 50 mm/s.",
+        "Kompletter Linksschenkelblock bei dilatativer Kardiomyopathie. Patient wie oben. Als Hinweis auf einen tatsächlichen Linksschenkelblock (nach Strauss) finden sich QRS-Kerbungen in V5 und V6. Brustwandableitungen. 50 mm/s.",
+        "Kompletter Linksschenkelblock mit Blockierung des linken Tawara-Schenkels vor der Aufteilung in die beiden großen Faszikel (prädivisionaler Linksschenkelblock).",
+        "Kompletter Linksschenkelblock mit intaktem linken Hauptschenkel und Blockierung des anterioren und posterioren Faszikels (postdivisionaler Linksschenkelblock).",
+        "Kompletter Linksschenkelblock bei einem 39-jährigen Patienten mit Z. n. operativer Myektomie bei hypertropher Kardiomyopathie. Als Zeichen des tatsächlichen Schenkelblocks findet sich eine QRS-Kerbung in den Ableitungen I und aVL. Bei verlangsamter Registriergeschwindigkeit (50 ms) waren QRS-Kerbungen auch in V5 und V6 sichtbar. Der Schenkelblock ist durch die Operation verursacht. Ein Linksschenkelblock nach Myektomie findet sich in 30 - 50% der Fälle.  25 mm/s.",
+        "Kompletter Linksschenkelblock bei einem 39-jährigen Patienten mit Z. n. operativer Myektomie bei hypertropher Kardiomyopathie. Als Zeichen des tatsächlichen Schenkelblocks findet sich eine QRS-Kerbung in den Ableitungen I und aVL. Bei verlangsamter Registriergeschwindigkeit (50 ms) waren QRS-Kerbungen auch in V5 und V6 sichtbar. Der Schenkelblock ist durch die Operation verursacht. Ein Linksschenkelblock nach Myektomie findet sich in 30 - 50% der Fälle.  25 mm/s.",
+        "70-jähriger Patient mit schwerer koronarer 3-Gefäß-Erkrankung und Zustand nach einem ausgedehnten Vorderwandinfarkt. Kompletter Linksschenkelblock. QRS-Kerbungen in I, aVL sowie V5 und V6. Die relativ hohen R-Zacken in V2 und V3 könnten Folge einer ausgedehnten septalen Narbe sein (die Depolarisation des rechten Ventrikels stellt sich deshalb deutlicher dar). Zusätzlich findet sich eine  Niedervoltage. "
+    ],
+    "definition": "Unter einem kompletten Linksschenkelblock wird eine Blockierung oder starke Verzögerung der Erregungsleitung im linken Tawara-Schenkel verstanden. Bei einem kompletten Linksschenkelblock wird das Septum nicht von links nach rechts, sondern von rechts nach links erregt. Die verzögerte Erregung der muskelstarken linken Kammer spiegelt sich in breiten QRS-Komplexen wider. Folge der Leitungsstörung ist eine Verbreiterung des QRS-Komplexes auf mindestens 120 ms.",
     "causes": [
+      "Fortgeschrittene chronische Herzerkrankungen (>90% der Fälle)",
       "Koronare Herzkrankheit",
-      "Arterielle Hypertonie",
-      "Aortenklappenstenose",
-      "Kardiomyopathien",
+      "Dilatative Kardiomyopathie",
+      "Arterielle Hypertonie mit linksventrikulärer Hypertrophie",
+      "Aortenklappenstenose oder -insuffizienz",
       "Myokarditis",
-      "Fibrosis des Reizleitungssystems",
-      "Idiopathisch (Lev-Krankheit, Lenegre-Krankheit)"
+      "Degenerative Erkrankungen des Reizleitungssystems",
+      "Ischämische Herzerkrankung",
+      "Selten bei jungen Personen (<30 Jahre: 0,05% Prävalenz)"
     ],
     "ecgCharacteristics": [
-      "QRS-Breite ≥120 ms",
-      "Breite, gekerbte oder gespaltene R-Zacken in I, aVL, V5, V6",
-      "Fehlende Q-Zacken in I, V5, V6",
-      "RS- oder rS-Komplexe in V1-V3",
-      "ST-Senkung und T-Wellen-Inversion in I, aVL, V5, V6",
-      "Linksachsenabweichung möglich"
+      "QRS-Breite ≥120 ms (bei Kindern 4-16 Jahre ≥100 ms, <4 Jahre ≥90 ms)",
+      "Breite und plumpe R-Zacken linkspräkordial (V4-V6)",
+      "Fehlende septale Q-Zacken in I und V5/V6",
+      "Kleine R-Zacken rechtspräkordial (V1-V3)",
+      "Tiefe S-Zacken rechtspräkordial",
+      "Verspätung des oberen Umschlagpunktes in V6 (≥60 ms)",
+      "Diskordanz von QRS und ST-Strecke/T-Welle",
+      "QRS-Kerbungen in mindestens zwei Ableitungen (I, aVL, V1, V2, V5, V6)",
+      "Erweiterte Strauss-Kriterien: QRS ≥140 ms (Männer) bzw. ≥130 ms (Frauen)",
+      "QS- oder rS-Komplex in V1"
     ],
-    "treatment": "Die Behandlung richtet sich nach der Grunderkrankung. Bei asymptomatischen Patienten ist meist keine spezielle Therapie erforderlich. Bei symptomatischer Herzinsuffizienz kann eine kardiale Resynchronisationstherapie (CRT) indiziert sein. Regelmäßige kardiologische Kontrollen sind empfohlen.",
+    "treatment": "Die Behandlung richtet sich nach der zugrundeliegenden Herzerkrankung, die in über 90% der Fälle vorliegt. Bei asymptomatischen Patienten ohne strukturelle Herzerkrankung ist keine spezifische Therapie erforderlich. Bei chronischer Herzinsuffizienz mit eingeschränkter Ejektionsfraktion (<35%) ist eine kardiale Resynchronisationstherapie (CRT) indiziert, besonders bei striktem Linksschenkelblock. Die Infarktdiagnostik ist erschwert und erfordert spezielle Kriterien (Sgarbossa-Kriterien). Belastungs-EKG ist nicht verwertbar.",
     "references": [
-      "Surawicz B, et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: part III: intraventricular conduction disturbances. Circulation. 2009;119:e235-e240.",
-      "Strauss DG, et al. Defining left bundle branch block in the era of cardiac resynchronization therapy. Am J Cardiol. 2011;107:927-934."
+      "Nikoo et al. Defining left bundle branch block criteria in cardiac resynchronization therapy. PMC 2013. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3987432/",
+      "Rotmann M, Triebwasser JH. A clinical and follow-up study of right and left bundle branch block. Circulation. 1975;51:477-484.",
+      "Eriksson P, et al. Bundle-branch block in a general male population: the study of men born 1913. Circulation. 1998;98:2494-2500.",
+      "Koepfli P, et al. Left bundle branch block causes relative but not absolute septal underperfusion during exercise. Eur Heart J. 2009;30:2993-2999.",
+      "Fokus-EKG: Linksschenkelblock. https://www.fokus-ekg.de/inhalt-von-a-z/leitungssst%C3%B6rungen/linksschenkelblock/"
     ]
   },
   {

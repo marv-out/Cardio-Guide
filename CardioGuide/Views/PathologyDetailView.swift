@@ -36,7 +36,7 @@ struct PathologyDetailView: View {
                     .background(Color(UIColor.systemGray6))
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                     .padding(.horizontal, 16)
-                    .padding(.top, 1)
+                    .padding(.top, 16)
                     
                     // User Actions Bar
                     userActionsBar
