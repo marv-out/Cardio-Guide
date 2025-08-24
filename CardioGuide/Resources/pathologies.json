@@ -213,31 +213,36 @@
   {
     "id": 202,
     "name": "Rechtsschenkelblock",
-    "description": "Leitungsstörung im rechten Tawara-Schenkel",
+    "description": "Blockierung oder Verzögerung der Erregungsleitung im rechten Tawara-Schenkel",
     "categoryId": 2,
     "imageNames": ["rsb_1", "rsb_2"],
-    "imageDescriptions": ["Kompletter Rechtsschenkelblock mit rSR'-Konfiguration in V1", "RSB mit breiten S-Zacken in den Extremitätenableitungen"],
-    "definition": "Ein Rechtsschenkelblock (RSB) ist eine intraventrikuläre Leitungsstörung, bei der die Erregungsleitung über den rechten Tawara-Schenkel verzögert oder blockiert ist. Dies führt zu einer charakteristischen Verbreiterung und Deformierung des QRS-Komplexes.",
+    "imageDescriptions": ["Kompletter Rechtsschenkelblock mit charakteristischer M-Form (rSR') in V1", "RSB mit breiten S-Zacken in den Extremitätenableitungen I, aVF, V5-V6"],
+    "definition": "Unter einem Rechtsschenkelblock wird eine Blockierung oder starke Verzögerung der Erregungsleitung im rechten Tawara-Schenkel verstanden. Das Septum wird normal von links nach rechts erregt, aber die rechte Kammer wird erst nach der linken erregt (sequentielle Erregung). Dies führt zu einer charakteristischen QRS-Verbreiterung und M-förmigen Konfiguration in V1/V2.",
     "causes": [
-      "Angeborene Herzfehler (z.B. Vorhofseptumdefekt)",
-      "Pulmonale Hypertonie",
-      "Lungenembolie",
-      "Rechtsherzbelastung",
-      "Koronare Herzkrankheit",
-      "Kardiomyopathien",
-      "Idiopathisch (häufig bei jungen, gesunden Personen)"
+      "Strukturelle Herzerkrankungen (Wahrscheinlichkeit erhöht bei >50 Jahren)",
+      "Myokardinfarkt (besonders Vorderwandinfarkt - schlechte Prognose)",
+      "Hypertrophe Kardiomyopathie (Zeichen für septale Fibrose)",
+      "Kongenitale Herzfehler (Vorhofseptumdefekt Primum-Typ, Ebstein-Anomalie)",
+      "Fallot'sche Tetralogie (nach chirurgischer Korrektur in >80%)",
+      "Chronische Lungenerkrankungen (COPD)",
+      "Katheterinterventionen (mechanische Verletzung, meist reversibel)",
+      "Idiopathisch (seltener bei <50 Jahren)"
     ],
     "ecgCharacteristics": [
-      "QRS-Breite ≥120 ms (komplett) oder 100-119 ms (inkomplett)",
-      "rSR'-, rsR'- oder rSr'-Konfiguration in V1, V2",
-      "Breite S-Zacken in I, aVL, V5, V6",
-      "Normale Q-Zacken in den Ableitungen mit R-Zacken",
-      "ST-Senkung und T-Wellen-Inversion in V1, V2 möglich"
+      "Kompletter RSB: QRS ≥120 ms (Kinder 4-16J: ≥100 ms, <4J: ≥90 ms)",
+      "Inkompletter RSB: QRS 110-119 ms",
+      "M-förmige Konfiguration in V1/V2 (rsr', rsR', rSR')",
+      "Späte R-Zacke (R') größer als initiale r-Zacke in V1",
+      "Verspäteter oberer Umschlagpunkt in V1 (>50 ms)",
+      "Breite S-Zacken in I, aVF, V5, V6 (spiegelbildliche Veränderungen)",
+      "ST-Segment bleibt isoelektrisch (Ischämiediagnostik möglich in V5/V6)"
     ],
-    "treatment": "Bei asymptomatischen Patienten ist meist keine Behandlung erforderlich. Die Therapie richtet sich nach der Grunderkrankung. Bei Rechtsherzbelastung sollte die Ursache behandelt werden. Regelmäßige Kontrollen sind bei neu aufgetretenem RSB empfohlen.",
+    "treatment": "Kompletter RSB sollte nicht als harmlose Entität angesehen werden. Patienten sollten hinsichtlich struktureller Herzerkrankungen abgeklärt werden. Bei asymptomatischen Patienten ohne Grunderkrankung ist meist keine spezifische Behandlung erforderlich. Die Therapie richtet sich nach der zugrundeliegenden Erkrankung. Bei Katheter-induziertem RSB ist meist spontane Rückbildung zu erwarten.",
     "references": [
-      "Surawicz B, et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: part III: intraventricular conduction disturbances. Circulation. 2009;119:e235-e240.",
-      "Willems JL, et al. The diagnostic performance of computer programs for the interpretation of electrocardiograms. N Engl J Med. 1991;325:1767-1773."
+      "Bussink BE, Holst AG, Jespersen L, et al. Right bundle branch block: prevalence, risk factors, and outcome in the general population: results from the Copenhagen City Heart Study. Eur Heart J 2013;34:138.",
+      "Kobza R, Cuculi F, Abächerli R, et al. Twelve-lead electrocardiography in the young: physiologic and pathologic abnormalities. Heart Rhythm 2012;9:2018.",
+      "Surawicz B, Childers R, Deal BJ, et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram. Part III: intraventricular conduction disturbances. Circulation 2009;119:e235-e240.",
+      "Fokus-EKG.de: Rechtsschenkelblock. https://www.fokus-ekg.de/inhalt-von-a-z/leitungssst%C3%B6rungen/rechtsschenkelblock/ (Zugriff: 2025)"
     ]
   }
 ]
