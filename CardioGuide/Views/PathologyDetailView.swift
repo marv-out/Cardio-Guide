@@ -32,11 +32,6 @@ struct PathologyDetailView: View {
                             .font(.body)
                     }
                     
-                    // User Progress Section
-                    if userData != nil {
-                        userProgressSection
-                    }
-                    
                     // Content Sections
                     Group {
                         if let definition = pathology.definition {
@@ -58,6 +53,11 @@ struct PathologyDetailView: View {
                         if let references = pathology.references, !references.isEmpty {
                             ReferencesSectionView(title: "Referenzen", references: references)
                         }
+                    }
+                    
+                    // User Progress Section
+                    if userData != nil {
+                        userProgressSection
                     }
                 }
                 .padding()
