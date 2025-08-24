@@ -151,7 +151,7 @@ struct FullscreenImageView: View {
                                     ScrollView {
                                         HStack {
                                             Text(imageDescriptions[currentIndex])
-                                                .font(.body)
+                                                .font(.caption)
                                                 .foregroundColor(.primary)
                                                 .multilineTextAlignment(.leading)
                                             Spacer()

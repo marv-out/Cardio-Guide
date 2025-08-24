@@ -34,6 +34,10 @@ struct PathologyDetailView: View {
                     
                     // Content Sections
                     Group {
+                        if let characteristics = pathology.ecgCharacteristics, !characteristics.isEmpty {
+                            SectionView(title: "EKG-Merkmale", content: characteristics.joined(separator: "\n• "))
+                        }
+                        
                         if let definition = pathology.definition {
                             SectionView(title: "Definition", content: definition)
                         }
@@ -42,9 +46,6 @@ struct PathologyDetailView: View {
                             SectionView(title: "Ursachen", content: causes.joined(separator: "\n• "))
                         }
                         
-                        if let characteristics = pathology.ecgCharacteristics, !characteristics.isEmpty {
-                            SectionView(title: "EKG-Merkmale", content: characteristics.joined(separator: "\n• "))
-                        }
                         
                         if let treatment = pathology.treatment {
                             SectionView(title: "Behandlung", content: treatment)

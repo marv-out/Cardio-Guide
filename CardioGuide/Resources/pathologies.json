@@ -215,8 +215,16 @@
     "name": "Rechtsschenkelblock",
     "description": "Blockierung oder Verzögerung der Erregungsleitung im rechten Tawara-Schenkel",
     "categoryId": 2,
-    "imageNames": ["rsb_1", "rsb_2"],
-    "imageDescriptions": ["Kompletter Rechtsschenkelblock mit charakteristischer M-Form (rSR') in V1", "RSB mit breiten S-Zacken in den Extremitätenableitungen I, aVF, V5-V6"],
+    "imageNames": ["rsb_1", "rsb_2", "rsb_3", "rsb_4", "rsb_5", "rsb_6", "rsb_7"],
+    "imageDescriptions": [
+        "Kompletter Rechtsschenkelblock (Ableitung V1). Es ergibt sich eine rSR´-Konfiguration des QRS-Komplexes. Der obere Umschlagpunkt tritt deutlich verzögert auf (normal< 50 ms). 50 mm/s.",
+        "Kompletter Rechtsschenkelblock. 54-jähriger Patienten ohne Hinweis auf eine strukturelle Herzerkrankung. Charakteristische  rSR´-Konfiguration des QRS-Komplexes in V1 und V2. S-Zacken in I, II, aVF sowie in V5 und V6. 25 mm/s.",
+        "Kompletter Rechtsschenkelblock, AV-Block I. Grades. Die zweite Aktion von links ist eine atriale Extrasystole, der eine nicht-kompensatorische Pause folgt. Die atrioventrikuläre Überleitung der Extrasystole erfolgt im Vergleich zu den Normalschlägen verzögert. Extremitätenableitungen. Schreibgeschwindigkeit 50 mm/s.",
+        "Die zum obigen EKG gehörigen Brustwandableitungen. Kompletter Rechtsschenkelblock und AV-Block I. Grades (bifaszikulärer Block). Die Aufsplitterung des QRS-Komplexes in V3 ist nicht Kennzeichen eines Rechtsschenkelblock, sondern am ehesten durch eine zusätzliche diffuse Beeinträchtigung der myokardialen Erregungsleitung bedingt. Die atriale Extrasystole fehlt, was zeigt, dass die EKGs sequenziell aufgezeichnet und geschrieben wurden. 50 mm/s.",
+        "Auftreten eines kompletten Rechtsschenkelblocks nach einer geringen Abnahme des RR-Intervalls. Patientin ohne Hinweis auf das Vorliegen einer strukturellen Herzerkrankung. Brustwandableitungen. 50 mm/s. ",
+        "Inkompletter Rechtsschenkelblock. QRS-Dauer 113 ms, M-Form in V1 (r´ ist plumper als r) und in V2. Betonte S-Zacken in den Ableitungen I, II, aVF sowie V5 undV6. 50 mm/s.",
+        "Inkompletter Rechtsschenkelblock. QRS-Dauer 112 ms, M-Form in V1 (r´ ist plumper als r). Schreibgeschwindigkeit 50 mm/s."
+    ],
     "definition": "Unter einem Rechtsschenkelblock wird eine Blockierung oder starke Verzögerung der Erregungsleitung im rechten Tawara-Schenkel verstanden. Das Septum wird normal von links nach rechts erregt, aber die rechte Kammer wird erst nach der linken erregt (sequentielle Erregung). Dies führt zu einer charakteristischen QRS-Verbreiterung und M-förmigen Konfiguration in V1/V2.",
     "causes": [
       "Strukturelle Herzerkrankungen (Wahrscheinlichkeit erhöht bei >50 Jahren)",
