@@ -16,11 +16,8 @@ class ImageManager {
     /// - Parameter imageName: Name des Bildes (ohne Dateierweiterung)
     /// - Returns: UIImage falls gefunden, sonst nil
     func getImage(named imageName: String) -> UIImage? {
-        print("🔍 ImageManager: Suche Bild: \(imageName)")
-        
         // 1. Erst im App Bundle suchen (statische Bilder)
         if let bundleImage = UIImage(named: imageName) {
-            print("✅ ImageManager: Bild im Bundle gefunden: \(imageName)")
             return bundleImage
         } else {
             print("❌ ImageManager: Bild nicht im Bundle gefunden: \(imageName)")
@@ -28,7 +25,6 @@ class ImageManager {
         
         // 2. Dann im Documents Directory suchen (heruntergeladene Bilder)
         if let documentsImage = loadImageFromDocuments(named: imageName) {
-            print("✅ ImageManager: Bild in Documents gefunden: \(imageName)")
             return documentsImage
         } else {
             print("❌ ImageManager: Bild nicht in Documents gefunden: \(imageName)")

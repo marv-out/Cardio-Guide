@@ -74,7 +74,6 @@ struct PathologyImageCarousel: View {
     var body: some View {
         VStack(spacing: 12) {
             if !imageNames.isEmpty {
-                let _ = print("🎠 PathologyImageCarousel: Rendere \(imageNames.count) Bilder: \(imageNames)")
                 // Haupt-Bildanzeige
                 TabView(selection: $selectedImageIndex) {
                     ForEach(Array(imageNames.enumerated()), id: \.offset) { index, imageName in
@@ -88,34 +87,6 @@ struct PathologyImageCarousel: View {
                 }
                 .tabViewStyle(PageTabViewStyle(indexDisplayMode: .automatic))
                 .frame(height: 200)
-                
-                // Bild-Indikator (falls mehr als ein Bild)
-                if imageNames.count > 1 {
-                    HStack(spacing: 8) {
-                        ForEach(Array(imageNames.enumerated()), id: \.offset) { index, imageName in
-                            Button {
-                                withAnimation(.easeInOut(duration: 0.3)) {
-                                    selectedImageIndex = index
-                                }
-                            } label: {
-                                PathologyImageView(
-                                    imageName: imageName,
-                                    aspectRatio: .fill,
-                                    cornerRadius: 6
-                                )
-                                .frame(width: 60, height: 40)
-                                .overlay {
-                                    RoundedRectangle(cornerRadius: 6)
-                                        .stroke(
-                                            selectedImageIndex == index ? Color.blue : Color.clear,
-                                            lineWidth: 2
-                                        )
-                                }
-                            }
-                        }
-                    }
-                    .padding(.horizontal)
-                }
             } else {
                 // Fallback: Kein Bild verfügbar
                 PlaceholderImageView()

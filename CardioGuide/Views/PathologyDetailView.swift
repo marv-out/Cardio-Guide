@@ -14,10 +14,6 @@ struct PathologyDetailView: View {
             VStack(alignment: .leading, spacing: 16) {
                 // EKG Images
                 PathologyImageCarousel(imageNames: pathology.imageNames)
-                    .onAppear {
-                        print("📱 PathologyDetailView: Lade Pathologie: \(pathology.name)")
-                        print("🖼️ PathologyDetailView: ImageNames: \(pathology.imageNames)")
-                    }
                 
                 // User Actions Bar
                 userActionsBar
