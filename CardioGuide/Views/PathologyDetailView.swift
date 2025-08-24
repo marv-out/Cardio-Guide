@@ -13,7 +13,10 @@ struct PathologyDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 // EKG Images
-                PathologyImageCarousel(imageNames: pathology.imageNames)
+                PathologyImageCarousel(
+                    imageNames: pathology.imageNames,
+                    imageDescriptions: pathology.imageDescriptions ?? []
+                )
                 
                 // User Actions Bar
                 userActionsBar

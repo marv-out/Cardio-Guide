@@ -25,6 +25,7 @@ public struct EKGPathology: Identifiable, Codable, Hashable {
     public var description: String
     public var categoryId: Int
     public var imageNames: [String]
+    public var imageDescriptions: [String]?
     
     // Detaillierte Informationen
     public var definition: String?
@@ -34,13 +35,14 @@ public struct EKGPathology: Identifiable, Codable, Hashable {
     public var references: [String]?
     
     public init(id: Int, name: String, description: String, categoryId: Int, imageNames: [String],
-                definition: String? = nil, causes: [String]? = nil, ecgCharacteristics: [String]? = nil,
+                imageDescriptions: [String]? = nil, definition: String? = nil, causes: [String]? = nil, ecgCharacteristics: [String]? = nil,
                 treatment: String? = nil, references: [String]? = nil) {
         self.id = id
         self.name = name
         self.description = description
         self.categoryId = categoryId
         self.imageNames = imageNames
+        self.imageDescriptions = imageDescriptions
         self.definition = definition
         self.causes = causes
         self.ecgCharacteristics = ecgCharacteristics

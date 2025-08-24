@@ -5,6 +5,7 @@
     "description": "Erhöhte Herzfrequenz über 100/min",
     "categoryId": 1,
     "imageNames": ["sinustachykardie_1", "sinustachykardie_2"],
+    "imageDescriptions": ["Typisches EKG-Bild einer Sinustachykardie mit Frequenz >100/min", "Sinustachykardie im 12-Kanal-EKG"],
     "definition": "Eine Sinustachykardie ist eine Herzrhythmusstörung, bei der der Sinusknoten Impulse mit einer Frequenz von mehr als 100 Schlägen pro Minute erzeugt. Die P-Wellen sind normal geformt und jeder P-Welle folgt ein QRS-Komplex.",
     "causes": [
       "Fieber",
@@ -35,6 +36,7 @@
     "description": "Verlangsamte Herzfrequenz unter 60/min",
     "categoryId": 1,
     "imageNames": ["sinusbradykardie_1"],
+    "imageDescriptions": ["EKG-Beispiel einer Sinusbradykardie mit Frequenz <60/min"],
     "definition": "Eine Sinusbradykardie ist eine Herzrhythmusstörung, bei der der Sinusknoten Impulse mit einer Frequenz von weniger als 60 Schlägen pro Minute erzeugt. Die P-Wellen sind normal geformt und jeder P-Welle folgt ein QRS-Komplex.",
     "causes": [
       "Erhöhter Vagotonus",
@@ -64,6 +66,7 @@
     "description": "Unregelmäßige atriale Aktivität",
     "categoryId": 1,
     "imageNames": ["vorhofflimmern_1", "vorhofflimmern_2", "vorhofflimmern_3"],
+    "imageDescriptions": ["Vorhofflimmern mit feinen f-Wellen", "Vorhofflimmern mit groben f-Wellen", "Vorhofflimmern mit schneller Kammerfrequenz"],
     "definition": "Vorhofflimmern ist eine supraventrikuläre Tachyarrhythmie, die durch unkoordinierte atriale Aktivierung und dadurch ineffektive atriale Kontraktionen charakterisiert ist. Im EKG zeigen sich keine erkennbaren P-Wellen, sondern feine oder grobe Oszillationen der Grundlinie (f-Wellen) mit unregelmäßigen RR-Intervallen.",
     "causes": [
       "Arterielle Hypertonie",
@@ -95,6 +98,7 @@
     "description": "Akuter Myokardinfarkt mit ST-Strecken-Hebung",
     "categoryId": 3,
     "imageNames": ["stemi_anterior", "stemi_inferior", "stemi_lateral"],
+    "imageDescriptions": ["Anteriorer STEMI mit ST-Hebungen in V1-V6", "Inferiorer STEMI mit ST-Hebungen in II, III, aVF", "Lateraler STEMI mit ST-Hebungen in I, aVL, V5-V6"],
     "definition": "Ein ST-Hebungsinfarkt (STEMI) ist ein akuter Myokardinfarkt, der durch einen kompletten Verschluss einer Koronararterie verursacht wird und im EKG durch eine ST-Strecken-Hebung in den betroffenen Ableitungen charakterisiert ist.",
     "causes": [
       "Ruptur einer atherosklerotischen Plaque mit nachfolgendem Thrombus",
@@ -121,6 +125,7 @@
     "description": "Verdickung des linken Ventrikels",
     "categoryId": 4,
     "imageNames": ["lvh_1", "lvh_2"],
+    "imageDescriptions": ["LVH mit Sokolow-Lyon-Kriterien und Strain-Pattern", "Ausgeprägte LVH mit Linksachsenabweichung"],
     "definition": "Die linksventrikuläre Hypertrophie (LVH) ist eine Verdickung der Wand des linken Ventrikels, meist als Folge einer chronischen Druckbelastung. Im EKG zeigen sich charakteristische Veränderungen der QRS-Amplitude und der ST-T-Strecke.",
     "causes": [
       "Arterielle Hypertonie",
@@ -149,6 +154,7 @@
     "description": "Erhöhter Kaliumspiegel im Blut",
     "categoryId": 5,
     "imageNames": ["hyperkalemia_1", "hyperkalemia_2"],
+    "imageDescriptions": ["Hyperkaliämie mit hohen, spitzen T-Wellen", "Schwere Hyperkaliämie mit verbreiterten QRS-Komplexen"],
     "definition": "Hyperkaliämie ist definiert als eine Serumkaliumkonzentration >5,0 mmol/l. Schwere Hyperkaliämie (>6,5 mmol/l) kann zu lebensbedrohlichen Herzrhythmusstörungen führen.",
     "causes": [
       "Niereninsuffizienz",
@@ -179,6 +185,7 @@
     "description": "Leitungsstörung im linken Tawara-Schenkel",
     "categoryId": 2,
     "imageNames": ["lsb_1", "lsb_2"],
+    "imageDescriptions": ["Kompletter Linksschenkelblock mit breiten QRS-Komplexen", "LSB mit charakteristischen M-förmigen QRS in V6"],
     "definition": "Ein Linksschenkelblock (LSB) ist eine intraventrikuläre Leitungsstörung, bei der die Erregungsleitung über den linken Tawara-Schenkel verzögert oder blockiert ist. Dies führt zu einer charakteristischen Verbreiterung und Deformierung des QRS-Komplexes.",
     "causes": [
       "Koronare Herzkrankheit",
@@ -209,6 +216,7 @@
     "description": "Leitungsstörung im rechten Tawara-Schenkel",
     "categoryId": 2,
     "imageNames": ["rsb_1", "rsb_2"],
+    "imageDescriptions": ["Kompletter Rechtsschenkelblock mit rSR'-Konfiguration in V1", "RSB mit breiten S-Zacken in den Extremitätenableitungen"],
     "definition": "Ein Rechtsschenkelblock (RSB) ist eine intraventrikuläre Leitungsstörung, bei der die Erregungsleitung über den rechten Tawara-Schenkel verzögert oder blockiert ist. Dies führt zu einer charakteristischen Verbreiterung und Deformierung des QRS-Komplexes.",
     "causes": [
       "Angeborene Herzfehler (z.B. Vorhofseptumdefekt)",

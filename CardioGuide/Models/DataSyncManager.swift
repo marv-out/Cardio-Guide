@@ -48,6 +48,7 @@ class PathologyEntity {
     var pathologyDescription: String
     var categoryId: Int
     var imageNames: [String]
+    var imageDescriptions: [String]?
     var definition: String?
     var causes: [String]?
     var ecgCharacteristics: [String]?
@@ -60,13 +61,14 @@ class PathologyEntity {
     var userData: UserPathologyData?
     
     init(id: Int, name: String, pathologyDescription: String, categoryId: Int, imageNames: [String],
-         definition: String? = nil, causes: [String]? = nil, ecgCharacteristics: [String]? = nil,
+         imageDescriptions: [String]? = nil, definition: String? = nil, causes: [String]? = nil, ecgCharacteristics: [String]? = nil,
          treatment: String? = nil, references: [String]? = nil, jsonHash: String = "") {
         self.id = id
         self.name = name
         self.pathologyDescription = pathologyDescription
         self.categoryId = categoryId
         self.imageNames = imageNames
+        self.imageDescriptions = imageDescriptions
         self.definition = definition
         self.causes = causes
         self.ecgCharacteristics = ecgCharacteristics
@@ -83,6 +85,7 @@ class PathologyEntity {
             pathologyDescription: pathology.description,
             categoryId: pathology.categoryId,
             imageNames: pathology.imageNames,
+            imageDescriptions: pathology.imageDescriptions,
             definition: pathology.definition,
             causes: pathology.causes,
             ecgCharacteristics: pathology.ecgCharacteristics,
@@ -97,6 +100,7 @@ class PathologyEntity {
         self.pathologyDescription = pathology.description
         self.categoryId = pathology.categoryId
         self.imageNames = pathology.imageNames
+        self.imageDescriptions = pathology.imageDescriptions
         self.definition = pathology.definition
         self.causes = pathology.causes
         self.ecgCharacteristics = pathology.ecgCharacteristics
@@ -316,6 +320,7 @@ class DataSyncManager: ObservableObject {
                         description: entity.pathologyDescription,
                         categoryId: entity.categoryId,
                         imageNames: entity.imageNames,
+                        imageDescriptions: entity.imageDescriptions,
                         definition: entity.definition,
                         causes: entity.causes,
                         ecgCharacteristics: entity.ecgCharacteristics,
