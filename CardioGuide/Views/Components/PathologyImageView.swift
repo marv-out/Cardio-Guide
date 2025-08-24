@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// SwiftUI View für die einheitliche Anzeige von Pathologie-Bildern
 /// Unterstützt automatische Fallbacks und Platzhalter
@@ -128,7 +129,7 @@ struct FullscreenImageView: View {
     var body: some View {
         NavigationView {
             ZStack {
-                Color.black.ignoresSafeArea()
+                Color(UIColor.systemBackground).ignoresSafeArea()
                 
                 if !imageNames.isEmpty {
                     TabView(selection: $currentIndex) {
@@ -148,25 +149,36 @@ struct FullscreenImageView: View {
                                 // Bildbeschreibung (falls vorhanden)
                                 if currentIndex < imageDescriptions.count && !imageDescriptions[currentIndex].isEmpty {
                                     ScrollView {
-                                        Text(imageDescriptions[currentIndex])
-                                            .font(.body)
-                                            .foregroundColor(.white)
-                                            .multilineTextAlignment(.leading)
-                                            .padding(.horizontal, 16)
-                                            .padding(.vertical, 12)
+                                        HStack {
+                                            Text(imageDescriptions[currentIndex])
+                                                .font(.body)
+                                                .foregroundColor(.primary)
+                                                .multilineTextAlignment(.leading)
+                                            Spacer()
+                                        }
+                                        .padding(.horizontal, 16)
+                                        .padding(.vertical, 12)
                                     }
-                                    .frame(maxHeight: 120) // Maximale Höhe für Scrollbereich
-                                    .background(Color.black.opacity(0.7))
+                                    .frame(maxWidth: .infinity, maxHeight: 120) // Feste Breite und maximale Höhe
+                                    .background(Color(UIColor.systemBackground).opacity(0.9))
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 12)
+                                            .stroke(Color(UIColor.separator), lineWidth: 1)
+                                    )
                                     .cornerRadius(12)
                                 }
                                 
                                 // Seitenindikator
                                 Text("\(currentIndex + 1) von \(imageNames.count)")
-                                    .foregroundColor(.white)
+                                    .foregroundColor(.primary)
                                     .font(.caption)
                                     .padding(.horizontal, 12)
                                     .padding(.vertical, 6)
-                                    .background(Color.black.opacity(0.6))
+                                    .background(Color(UIColor.systemBackground).opacity(0.9))
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 12)
+                                            .stroke(Color(UIColor.separator), lineWidth: 1)
+                                    )
                                     .cornerRadius(12)
                             }
                             Spacer()
@@ -182,7 +194,7 @@ struct FullscreenImageView: View {
                     Button("Fertig") {
                         dismiss()
                     }
-                    .foregroundColor(.white)
+                    .foregroundColor(.primary)
                 }
             }
         }
