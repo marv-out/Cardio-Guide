@@ -133,18 +133,8 @@ struct FullscreenImageView: View {
                 if !imageNames.isEmpty {
                     TabView(selection: $currentIndex) {
                         ForEach(Array(imageNames.enumerated()), id: \.offset) { index, imageName in
-                            ZStack {
-                                if let image = ImageManager.shared.getImage(named: imageName) {
-                                    Image(uiImage: image)
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                        .clipped()
-                                } else {
-                                    PlaceholderImageView()
-                                        .aspectRatio(contentMode: .fit)
-                                }
-                            }
-                            .tag(index)
+                            ZoomableImageView(imageName: imageName)
+                                .tag(index)
                         }
                     }
                     .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never))
@@ -157,14 +147,17 @@ struct FullscreenImageView: View {
                             VStack(alignment: .leading, spacing: 12) {
                                 // Bildbeschreibung (falls vorhanden)
                                 if currentIndex < imageDescriptions.count && !imageDescriptions[currentIndex].isEmpty {
-                                    Text(imageDescriptions[currentIndex])
-                                        .font(.body)
-                                        .foregroundColor(.white)
-                                        .multilineTextAlignment(.leading)
-                                        .padding(.horizontal, 16)
-                                        .padding(.vertical, 12)
-                                        .background(Color.black.opacity(0.7))
-                                        .cornerRadius(12)
+                                    ScrollView {
+                                        Text(imageDescriptions[currentIndex])
+                                            .font(.body)
+                                            .foregroundColor(.white)
+                                            .multilineTextAlignment(.leading)
+                                            .padding(.horizontal, 16)
+                                            .padding(.vertical, 12)
+                                    }
+                                    .frame(maxHeight: 120) // Maximale Höhe für Scrollbereich
+                                    .background(Color.black.opacity(0.7))
+                                    .cornerRadius(12)
                                 }
                                 
                                 // Seitenindikator
@@ -196,6 +189,90 @@ struct FullscreenImageView: View {
     }
 }
 
+// MARK: - ZoomableImageView
+struct ZoomableImageView: View {
+    let imageName: String
+    @State private var scale: CGFloat = 1.0
+    @State private var lastScale: CGFloat = 1.0
+    @State private var offset: CGSize = .zero
+    @State private var lastOffset: CGSize = .zero
+    
+    var body: some View {
+        GeometryReader { geometry in
+            VStack {
+                Spacer()
+                ZStack {
+                    if let image = ImageManager.shared.getImage(named: imageName) {
+                        Image(uiImage: image)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                            .scaleEffect(scale)
+                            .offset(offset)
+                            .clipped()
+                        .gesture(
+                            SimultaneousGesture(
+                                // Pinch-to-Zoom Gesture
+                                MagnificationGesture()
+                                    .onChanged { value in
+                                        let delta = value / lastScale
+                                        lastScale = value
+                                        let newScale = scale * delta
+                                        scale = min(max(newScale, 1.0), 4.0) // Zoom zwischen 1x und 4x
+                                    }
+                                    .onEnded { _ in
+                                        lastScale = 1.0
+                                        if scale < 1.0 {
+                                            withAnimation(.spring()) {
+                                                scale = 1.0
+                                                offset = .zero
+                                            }
+                                        }
+                                    },
+                                
+                                // Pan Gesture (nur wenn gezoomt)
+                                DragGesture()
+                                    .onChanged { value in
+                                        if scale > 1.0 {
+                                            let newOffset = CGSize(
+                                                width: lastOffset.width + value.translation.width,
+                                                height: lastOffset.height + value.translation.height
+                                            )
+                                            
+                                            // Begrenze das Panning auf die Bildgrenzen
+                                            let maxOffsetX = (geometry.size.width * (scale - 1)) / 2
+                                            let maxOffsetY = (geometry.size.height * (scale - 1)) / 2
+                                            
+                                            offset = CGSize(
+                                                width: min(max(newOffset.width, -maxOffsetX), maxOffsetX),
+                                                height: min(max(newOffset.height, -maxOffsetY), maxOffsetY)
+                                            )
+                                        }
+                                    }
+                                    .onEnded { _ in
+                                        lastOffset = offset
+                                    }
+                            )
+                        )
+                        .onTapGesture(count: 2) {
+                            // Doppeltipp zum Zurücksetzen
+                            withAnimation(.spring()) {
+                                scale = 1.0
+                                offset = .zero
+                                lastOffset = .zero
+                            }
+                        }
+                    } else {
+                        PlaceholderImageView()
+                            .aspectRatio(contentMode: .fit)
+                    }
+                }
+                Spacer()
+            }
+        }
+    }
+}
+
+// MARK: - Previews
 #Preview("Einzelnes Bild") {
     VStack(spacing: 20) {
         PathologyImageView(imageName: "sinustachykardie_1")
