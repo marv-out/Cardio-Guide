@@ -501,7 +501,7 @@ struct ModernDisclosureGroup: View {
         VStack(spacing: 0) {
             // Header
             Button(action: {
-                withAnimation(.easeInOut(duration: 0.3)) {
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
                     isExpanded.toggle()
                 }
             }) {
@@ -522,7 +522,7 @@ struct ModernDisclosureGroup: View {
                         .foregroundStyle(.secondary)
                         .font(.caption)
                         .rotationEffect(.degrees(isExpanded ? 90 : 0))
-                        .animation(.easeInOut(duration: 0.3), value: isExpanded)
+                        .animation(.spring(response: 0.4, dampingFraction: 0.8), value: isExpanded)
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
@@ -534,6 +534,7 @@ struct ModernDisclosureGroup: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Divider()
                         .padding(.horizontal, 16)
+                        .padding(.top, 4)
                     
                     if let content = content {
                         Text(content)
@@ -593,7 +594,13 @@ struct ModernDisclosureGroup: View {
                         .padding(.vertical, 16)
                     }
                 }
-                .transition(.opacity.combined(with: .move(edge: .top)))
+                .transition(
+                    .asymmetric(
+                        insertion: .opacity.combined(with: .scale(scale: 0.95, anchor: .top)),
+                        removal: .opacity.combined(with: .scale(scale: 0.95, anchor: .top))
+                    )
+                )
+                .clipped()
             }
         }
         .background(Color(UIColor.systemBackground))
